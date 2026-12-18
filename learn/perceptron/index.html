@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Try a perceptron on your phone: change inputs, weights and bias and watch a simple classifier respond. No installation or AI model required."><title>Perceptron · GLAF Learn &amp; Explore</title><link rel="stylesheet" href="../learning.css"></head><body><header class="site-header"><a class="brand" href="/">Global Local AI Foundation</a><nav><a href="../">Learn &amp; Explore</a><a href="/observatory/">Observatory</a></nav></header><main><div class="tags"><span class="tag">Works on phone &amp; desktop</span><span class="tag">No model download or installation</span></div><h1>One neuron. A decision you can see.</h1><p class="intro">A perceptron combines inputs, weights and a bias, then returns a binary decision. Tap the inputs and move the sliders to see each part of the calculation.</p><nav class="lesson-links" aria-label="Lesson sections"><a href="#try">Try it</a><a href="#theory">Understand the theory</a><a href="#practice">Three things to try</a><a href="#desktop">Take it to your desktop</a></nav><section id="try" aria-label="Perceptron simulator"><div class="sim-wrapper">
+  <h3 style="margin-top:0;margin-bottom:16px;">Perceptron Simulator</h3>
+
+  <!-- Preset buttons -->
+  <div class="preset-buttons">
+    <button class="preset-btn" data-preset="and">AND gate</button>
+    <button class="preset-btn" data-preset="or">OR gate</button>
+    <button class="preset-btn" data-preset="xor" id="btn-xor">XOR gate</button>
+    <button class="preset-btn" data-preset="custom">Custom</button>
+  </div>
+
+<div class="computation-box">
+        <div class="comp-line">
+          z = (<span class="hl" id="disp-w1">1.0</span> × <span id="disp-x1">0</span>)
+            + (<span class="hl" id="disp-w2">1.0</span> × <span id="disp-x2">0</span>)
+            + (<span class="hl" id="disp-bias">-1.5</span>)
+        </div>
+        <div class="comp-line">
+          z = <span id="disp-sum" style="color:#c8d8e8">-1.5</span>
+        </div>
+        <div class="comp-line" style="margin-top:8px;">
+          Output: <span id="disp-output" role="status" aria-live="polite" class="no-fire">● No fire</span>
+        </div>
+      </div>
+
+  <!-- Two-column simulation grid -->
+  <div class="sim-grid">
+
+    <!-- Left: Inputs and Weights -->
+    <div class="sim-panel">
+      <div class="panel-label">Inputs</div>
+      <div class="input-toggle">
+        <button class="toggle-btn" id="btn-x1" aria-label="Toggle input 1" data-var="x1">0</button>
+        <span class="input-label">x₁ (input 1)</span>
+      </div>
+      <div class="input-toggle">
+        <button class="toggle-btn" id="btn-x2" aria-label="Toggle input 2" data-var="x2">0</button>
+        <span class="input-label">x₂ (input 2)</span>
+      </div>
+
+      <div style="margin-top:24px;">
+        <div class="panel-label">Weights &amp; Bias</div>
+
+        <div class="weight-row">
+          <div class="weight-label">Weight w₁ <span class="val" id="val-w1">1.0</span></div>
+          <input type="range" id="slider-w1" aria-label="Weight for input 1" min="-3" max="3" step="0.1" value="1">
+        </div>
+        <div class="weight-row">
+          <div class="weight-label">Weight w₂ <span class="val" id="val-w2">1.0</span></div>
+          <input type="range" id="slider-w2" aria-label="Weight for input 2" min="-3" max="3" step="0.1" value="1">
+        </div>
+        <div class="weight-row">
+          <div class="weight-label">Bias b <span class="val" id="val-bias">-1.5</span></div>
+          <input type="range" id="slider-bias" aria-label="Bias" min="-3" max="3" step="0.1" value="-1.5">
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Computation + Result -->
+    <div class="sim-panel">
+
+
+            <!-- Decision boundary visualization -->
+      <div class="panel-label" style="margin-top:16px;">Decision boundary</div>
+      <svg id="boundary-svg" role="img" aria-label="Decision boundary and the four binary input pairs" width="210" height="210" viewBox="-0.7 -0.7 2.4 2.4">
+        <!-- Grid -->
+        <line x1="-0.5" y1="0" x2="1.5" y2="0" stroke="#2a3a4a" stroke-width="0.03"/>
+        <line x1="0" y1="-0.5" x2="0" y2="1.5" stroke="#2a3a4a" stroke-width="0.03"/>
+        <line x1="1" y1="-0.5" x2="1" y2="1.5" stroke="#2a3a4a" stroke-width="0.03" stroke-dasharray="0.05,0.05"/>
+        <line x1="-0.5" y1="1" x2="1.5" y2="1" stroke="#2a3a4a" stroke-width="0.03" stroke-dasharray="0.05,0.05"/>
+        <!-- Axis labels -->
+        <text x="-0.6" y="-0.1" fill="#6a737b" font-size="0.12" font-family="monospace">x₂</text>
+        <text x="1.4" y="0.15" fill="#6a737b" font-size="0.12" font-family="monospace">x₁</text>
+        <!-- Decision boundary line (updated by JS) -->
+        <line id="boundary-line" x1="-0.5" y1="0" x2="1.5" y2="0" stroke="#6ec3d9" stroke-width="0.045" stroke-dasharray="0.1,0.06" opacity="0.8"/>
+        <!-- Data points (updated by JS) -->
+        <circle id="pt-00" cx="0" cy="0" r="0.12" fill="#6a737b"/>
+        <circle id="pt-10" cx="1" cy="0" r="0.12" fill="#6a737b"/>
+        <circle id="pt-01" cx="0" cy="1" r="0.12" fill="#6a737b"/>
+        <circle id="pt-11" cx="1" cy="1" r="0.12" fill="#6a737b"/>
+        <!-- Active point ring (updated by JS) -->
+        <circle id="active-ring" cx="0" cy="0" r="0.17" fill="none" stroke="#ffffff" stroke-width="0.04"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Truth table -->
+  <div class="panel-label">All inputs — does the perceptron classify correctly?</div>
+  <table class="truth-table">
+    <thead>
+      <tr>
+        <th>x₁</th><th>x₂</th><th>Target</th><th>Output</th><th>Correct?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr id="row-00"><td>0</td><td>0</td><td id="t-00">—</td><td id="o-00">—</td><td id="c-00">—</td></tr>
+      <tr id="row-10"><td>1</td><td>0</td><td id="t-10">—</td><td id="o-10">—</td><td id="c-10">—</td></tr>
+      <tr id="row-01"><td>0</td><td>1</td><td id="t-01">—</td><td id="o-01">—</td><td id="c-01">—</td></tr>
+      <tr id="row-11"><td>1</td><td>1</td><td id="t-11">—</td><td id="o-11">—</td><td id="c-11">—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="xor-warning" id="xor-warning"><strong>The XOR challenge:</strong> one straight boundary cannot separate the two diagonal pairs. Try moving the weights and bias, and watch which rows remain incorrect.</div>
+</div></section><details class="notes" id="theory"><summary>Understand the theory</summary><p><strong>Inputs</strong> are the numbers entering the calculation. Here each input is either 0 or 1. <strong>Weights</strong> set how strongly each input contributes. The <strong>bias</strong> is a numerical offset that shifts the decision boundary.</p><p><code>z = w₁ × x₁ + w₂ × x₂ + b</code>. This demo returns 1 when z is greater than zero, and 0 otherwise.</p><p>The plotted line marks z = 0. Green points currently match the selected target; red points do not. The table also labels each result, so you can check it without relying on color.</p><p>You set the weights directly here. In a trained perceptron, a learning rule updates weights from labelled examples. A single perceptron has a linear decision boundary; XOR requires a more expressive model.</p><p>The numerical bias in this equation is a different concept from the social and cultural biases investigated in GLAF’s model-behaviour research.</p><p>Further reading: <a href="https://www.cs.cornell.edu/courses/cs3780/2026sp/lectures/lecturenote03.html" target="_blank" rel="noopener">Cornell’s perceptron notes</a> and <a href="https://www.teach.cs.toronto.edu/~csc311notes/linear_classification/limitations_of_linear_models.html" target="_blank" rel="noopener">linear classifiers and XOR</a>.</p></details><details class="notes" id="practice"><summary>Three things to try</summary><ol class="steps"><li>Select <strong>AND</strong>. Toggle each input. Only the pair (1, 1) should fire.</li><li>Select <strong>OR</strong>. Notice the changed bias and which input pairs now fire.</li><li>Select <strong>XOR</strong>. Try the sliders. Look for a straight line that would separate the two diagonal pairs.</li></ol></details><details class="notes" id="desktop"><summary>Take it to your desktop</summary><p>This same simulator works on a desktop browser, with a larger view of the plot and controls. You can also reproduce the four-row calculation in a spreadsheet or a short Python script.</p><p>Further exercises in your learning lab use tools such as BertViz and TransformerLens. Those hands-on notebooks need a desktop Python environment and compatible model weights; their reading and explanation pages can be made phone-friendly separately.</p><p>These are independent GLAF study activities. They complement your own study of AI foundations; licensed course lectures and transcripts remain in your course materials.</p></details></main><footer class="site-footer">Global Local AI Foundation · 501(c)(3) nonprofit organization<br>Independent learning activities. Your interactions run in this browser.</footer><script src="../perceptron.js"></script></body></html>
