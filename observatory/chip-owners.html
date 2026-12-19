@@ -1,0 +1,309 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who owns the world's AI chips? — AI Infrastructure Observatory</title><meta name="description" content="Five interactive views of how AI compute is held across companies and countries, built from Epoch AI’s open data. Global Local AI Foundation."><meta property="og:type" content="article"><meta property="og:site_name" content="Global Local AI Foundation"><meta property="og:title" content="Who owns the world’s AI chips?"><meta property="og:description" content="Five interactive views of how AI compute is held across companies and countries, built from Epoch AI’s open data. Global Local AI Foundation."><meta property="og:url" content="https://globallocalai.org/observatory/chip-owners.html"><meta property="og:image" content="https://globallocalai.org/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://globallocalai.org/observatory/chip-owners.html">
+
+<style>
+:root{--bg:#faf8f4;--panel:#ffffff;--line:rgba(17,17,17,.10);--ink:#111111;--mute:#4a4f57;--dim:#666b73;--c:#0d9488}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:#15803d}a:hover{color:#111111}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#111111;color:#000;padding:8px 12px;z-index:99}
+.draftbar{background:#fdf3d0;color:#111;font:600 13px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(250,248,244,.86);border-bottom:1px solid var(--line)}
+.top div{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px}
+.brand{font-weight:800;letter-spacing:.03em;color:var(--ink);text-decoration:none;margin-right:auto}.brand span{color:var(--dim);font-weight:500}
+.top a.s{color:var(--mute);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}.top a.s:hover{color:#111111;border-color:var(--c)}
+main{max-width:1180px;margin:0 auto;padding:0 24px 120px}
+.hero{position:relative;padding:84px 0 30px;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:-80px -24px 0;z-index:-1;background:radial-gradient(520px 300px at 70% 10%,rgba(13,148,136,.22),transparent 70%),radial-gradient(460px 300px at 14% 40%,rgba(219,39,119,.15),transparent 70%),radial-gradient(420px 260px at 88% 70%,rgba(99,102,241,.18),transparent 70%)}
+.eyebrow{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:#0d9488}
+h1{font-size:clamp(40px,7vw,86px);line-height:1;letter-spacing:-.035em;margin:.22em 0 .3em;font-weight:900;max-width:980px}
+h1 em{font-style:normal}
+.deck{font-size:clamp(19px,2.2vw,23px);line-height:1.55;color:#262b33;max-width:800px;margin:0}
+.ticker{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(17,17,17,.025)}
+.ticker div{padding:18px 20px;border-right:1px solid var(--line);border-top:3px solid var(--c)}.ticker div:last-child{border-right:0}
+.ticker b{display:block;font:800 clamp(28px,3.6vw,42px)/1 ui-monospace,Menlo,monospace;color:var(--c);letter-spacing:-.03em}.ticker span{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:var(--mute)}
+.stamp,.fine{font:12px/1.55 ui-monospace,Menlo,monospace;color:var(--dim)}
+section{padding-top:92px;scroll-margin-top:60px}
+.kick{display:flex;align-items:center;gap:12px;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}.kick i{display:inline-block;width:34px;height:4px;border-radius:4px;background:var(--c)}
+h2{font-size:clamp(28px,4.2vw,50px);line-height:1.05;letter-spacing:-.025em;margin:.25em 0 .35em;font-weight:850;max-width:900px}h2 em{font-style:normal;color:var(--c)}
+.lede{font-size:clamp(18px,2vw,21px);color:#262b33;max-width:800px;margin:0 0 8px}p{color:#363b44}
+.hint{display:inline-flex;gap:8px;align-items:center;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}.hint:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:rgba(17,17,17,.04);gap:2px;margin:6px 8px 6px 0;flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;padding:7px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute)}.seg button[aria-pressed=true]{background:#111111;color:#faf8f4}.seg button:focus-visible{outline:2px solid #0d9488}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.legend button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--mute)}.legend button:hover{color:#111111;border-color:rgba(17,17,17,.30)}.legend button[aria-pressed=true]{color:#111111;background:rgba(17,17,17,.1);border-color:rgba(17,17,17,.45)}.legend button:focus-visible{outline:2px solid #111111}
+.legend i{width:11px;height:11px;border-radius:3px;background:var(--k);display:inline-block}
+svg{display:block;width:100%;height:auto}
+.axis{font:11px ui-monospace,Menlo,monospace;fill:#666b73}
+#tip{position:fixed;z-index:60;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;background:#ffffff;border:1px solid rgba(17,17,17,.22);border-radius:12px;padding:11px 14px;font-size:13.5px;line-height:1.45;max-width:320px;box-shadow:0 16px 40px rgba(0,0,0,.14)}
+#tip.on{opacity:1;transform:none}#tip b{color:#111111}#tip .r{display:flex;justify-content:space-between;gap:16px}#tip .r span:first-child{display:flex;align-items:center;gap:7px;color:#363b44}#tip .r span:last-child{font-family:ui-monospace,Menlo,monospace;color:#111111}#tip i{width:10px;height:10px;border-radius:3px;display:inline-block}#tip small{display:block;color:#666b73;margin-top:6px}
+.story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start;margin-top:20px}
+.steps .step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}.steps .step.on{opacity:1}.steps h3{margin:0 0 8px;font-size:26px;letter-spacing:-.01em}.steps p{margin:0;font-size:18px}
+.sticky{position:sticky;top:90px}
+.bar{position:relative;height:84px;border-radius:12px;overflow:hidden;background:#f1eee6}
+.layer{position:absolute;inset:0;display:flex;opacity:0;transition:opacity .6s}.layer.on{opacity:1}
+.layer div{flex:var(--w) 0 0;min-width:0;background:var(--k);display:flex;align-items:center;justify-content:center;font:700 11px ui-monospace,Menlo,monospace;color:#ffffff;border-right:1px solid #faf8f4;overflow:hidden;white-space:nowrap}
+.keyrow{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--mute)}.keyrow i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--k)}
+.big2{font:900 clamp(40px,6vw,64px)/1 ui-monospace,Menlo,monospace;letter-spacing:-.04em;color:#111111;margin:14px 0 2px}
+.race{position:relative}.rrow{position:absolute;left:0;right:0;height:38px;transition:transform .55s cubic-bezier(.3,.8,.3,1)}
+.rrow .nm{position:absolute;left:0;top:0;height:38px;width:104px;display:flex;align-items:center;font-size:14.5px;color:#1f2430}
+.rrow .bw{position:absolute;left:110px;top:5px;bottom:5px;border-radius:7px;background:var(--k);transition:width .55s cubic-bezier(.3,.8,.3,1);min-width:2px}
+.rrow .vl{position:absolute;top:0;height:38px;display:flex;align-items:center;font:600 13px ui-monospace,Menlo,monospace;color:#111111;transition:left .55s cubic-bezier(.3,.8,.3,1)}
+.rrow.off{opacity:.25}
+.ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+.ctl button.play{all:unset;cursor:pointer;background:#111111;color:#faf8f4;font-weight:800;font-size:14px;padding:9px 20px;border-radius:999px}.ctl button.play:focus-visible{outline:2px solid #0d9488;outline-offset:2px}
+.ctl input[type=range]{flex:1;min-width:180px;accent-color:#0d9488}.qlab{font:800 28px ui-monospace,Menlo,monospace;letter-spacing:-.03em;min-width:140px}
+.sk path{fill:none;transition:opacity .2s}.sk .lk{opacity:.55}.sk .lk:hover,.sk .lk.hi{opacity:.9}.sk.has .lk:not(.hi){opacity:.12}
+.sk text{font:12px ui-monospace,Menlo,monospace;fill:#262b33}.sk rect.n{cursor:pointer}
+.tm rect{stroke:#faf8f4;stroke-width:2;transition:opacity .2s;cursor:pointer}.tm rect:hover,.tm rect:focus{opacity:.82;outline:none}.tm text{font-weight:700;pointer-events:none;fill:#ffffff}
+.crumbs{font:600 13px ui-monospace,Menlo,monospace;color:var(--mute);margin:8px 0}.crumbs button{all:unset;cursor:pointer;color:#15803d;text-decoration:underline}
+.skwrap{overflow-x:auto}.skhint{display:none;margin-top:6px}@media(max-width:700px){.sk{min-width:760px}.skhint{display:block}}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.notes .card h3{margin:0 0 6px;font-size:19px}.notes .card p{margin:0;font-size:15.5px}
+details{margin-top:12px}summary{cursor:pointer;color:#15803d;font-size:14px}table{width:100%;border-collapse:collapse;font:12px ui-monospace,Menlo,monospace;margin-top:8px;display:block;overflow-x:auto}th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.rrow,.rrow .bw,.rrow .vl,.layer{transition:none}}
+@media(max-width:820px){.ticker{grid-template-columns:repeat(2,1fr)}.ticker div:nth-child(2){border-right:0}.ticker div:nth-child(-n+2){border-bottom:1px solid var(--line)}.story{grid-template-columns:minmax(0,1fr)}.sticky{position:sticky;top:60px;z-index:5;background:var(--bg);padding:8px 0}.steps .step{min-height:60vh}.notes{grid-template-columns:minmax(0,1fr)}.rrow .nm{width:80px;font-size:13px}.rrow .bw{left:84px}main{padding:0 16px 90px}.top div{padding:9px 16px}}
+</style><style id="glaf-academic">
+/* GLAF academic theme: matches the main site (warm off-white, Inter, green accent) */
+body{font-family:Inter,-apple-system,"Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.65}
+main{max-width:1100px}
+h1{font-size:clamp(30px,4.4vw,52px)!important;line-height:1.12!important;letter-spacing:-.02em!important;font-weight:700!important;max-width:900px}
+h1 em{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#15803d!important;font-style:normal}
+h2{font-size:clamp(24px,3vw,34px)!important;line-height:1.2!important;letter-spacing:-.012em!important;font-weight:650!important}
+h2 em{color:#15803d!important;font-style:normal}
+h3{font-weight:650}
+.hero{padding-top:52px!important;padding-bottom:20px!important}.hero:before{display:none!important}
+.eyebrow,.kick{font-family:Inter,system-ui,sans-serif!important;letter-spacing:.09em!important;font-weight:600!important;color:#15803d!important;font-size:12px!important}
+.kick i{display:none!important}
+.deck,.lede{color:#363b44!important;font-weight:400}
+.ticker{background:#fff!important;border-radius:10px!important}
+.ticker b{font-family:Inter,system-ui,sans-serif!important;font-weight:650!important;letter-spacing:-.02em!important}
+.ticker div{border-top-width:2px!important}
+.card,.panel{background:#fff!important;border:1px solid #e3dfd3!important;border-radius:10px!important;box-shadow:none!important}
+.draftbar{background:#fdf3d0!important;color:#5b4508!important;border-bottom:1px solid #ecd98a;font-weight:500!important}
+.top{background:rgba(250,248,244,.94)!important;border-bottom:1px solid #e3dfd3!important}
+.brand{font-weight:650!important;letter-spacing:0!important}
+.seg button[aria-pressed=true]{background:#15803d!important;color:#fff!important}
+.ctl button.play{background:#15803d!important;color:#fff!important}
+#tip{background:#fff!important;border-color:#d8d3c4!important;box-shadow:0 10px 30px rgba(0,0,0,.12)!important;color:#111}
+a{color:#15803d}a:hover{color:#0f5a2c}
+.glaf-foot{max-width:1100px;margin:0 auto;padding:28px 24px 56px;border-top:1px solid #e3dfd3;font-size:13.5px;line-height:1.6;color:#4a4f57}
+.glaf-foot b{color:#111}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="draftbar" role="note">Draft for review. Figures are drawn from Epoch AI’s open data and may change as sources are checked.</div>
+<nav class="top" aria-label="Sections"><div><a class="brand" href="/">Global Local AI Foundation <span>· AI compute</span></a>
+<a class="s" href="#river">River</a><a class="s" href="#race">Race</a><a class="s" href="#flow">Flow</a><a class="s" href="#map">Map</a><a class="s" href="#story">Story</a><a class="s" href="#limits">Limits</a></div></nav>
+<main id="main">
+<header class="hero">
+ <div class="eyebrow">Field guide · AI compute ownership</div>
+ <h1>Who owns the world’s <em>AI chips?</em></h1>
+ <p class="deck" id="deck"></p>
+ <div class="ticker" id="ticker"></div>
+ <div class="stamp">Source: Epoch AI, “Data on AI chip owners” (updated May 12, 2026), CC BY. Units are H100-equivalents: chips compared by peak speed against one Nvidia H100. They are not head counts and not measured real-world performance.</div>
+</header>
+
+<section id="river" style="--c:#0d9488">
+ <div class="kick"><i></i>One · Over time</div>
+ <h2>Four years of buying, as a <em>river</em>.</h2>
+ <p class="lede" id="riverLede"></p>
+ <div class="seg" role="group" aria-label="Chart shape" id="riverMode"><button data-m="flow" aria-pressed="true">River</button><button data-m="stack" aria-pressed="false">Stacked</button><button data-m="share" aria-pressed="false">Share of total</button></div>
+ <div class="card"><div class="hint">Move across the chart to read any quarter · click a name to isolate it</div>
+ <div class="legend" id="riverLegend"></div>
+ <svg id="river-svg" viewBox="0 0 1000 440" role="img" aria-label="Cumulative AI compute owned by each major owner from Q1 2022 to Q4 2025" tabindex="0"></svg>
+ <details><summary>View as table</summary><div id="riverTable"></div></details></div>
+</section>
+
+<section id="race" style="--c:#db2777">
+ <div class="kick"><i></i>Two · Who’s ahead</div>
+ <h2>The leaderboard, <em>quarter by quarter</em>.</h2>
+ <p class="lede">Press play. Each owner’s bar grows as it adds chips, and the order changes when one overtakes another.</p>
+ <div class="card"><div class="ctl"><button class="play" id="play" aria-label="Play">▶ Play</button><span class="qlab" id="qlab"></span><input type="range" id="qrange" min="0" max="15" value="15" aria-label="Quarter"></div>
+ <div class="race" id="race-box"></div></div>
+</section>
+
+<section id="flow" style="--c:#ea580c">
+ <div class="kick"><i></i>Three · Where the chips come from</div>
+ <h2>From chipmaker to chip owner, <em>in one picture</em>.</h2>
+ <p class="lede">Left to right: the company that designed the chip, the chip model, and the owner. Some owners buy almost everything from Nvidia. Others run mostly on chips they designed themselves. Hover a ribbon to see its size; hover a block to follow it across.</p>
+ <div class="card"><div class="ctl"><span class="qlab" id="sqlab"></span><input type="range" id="sqrange" min="0" max="15" value="15" aria-label="Quarter for flow diagram"></div>
+ <div class="skwrap"><svg id="sk" class="sk" viewBox="0 0 1000 560" role="img" aria-label="Flow of compute from chip designer to chip model to owner"></svg></div><div class="fine skhint">Swipe sideways to see the whole diagram.</div></div>
+</section>
+
+<section id="map" style="--c:#6366f1">
+ <div class="kick"><i></i>Four · Territory</div>
+ <h2>Who holds how much <em>ground</em>.</h2>
+ <p class="lede">Each owner is a block sized by its compute. Click a block to open it and see which chip models it is made of. Colors in the opened view show the chip designer.</p>
+ <div class="seg" role="group" aria-label="Quarter" id="tmQ"></div>
+ <div class="card"><div class="crumbs" id="crumbs"></div><svg id="tm" class="tm" viewBox="0 0 1000 520" role="img" aria-label="Treemap of compute by owner"></svg></div>
+</section>
+
+<section id="story" style="--c:#d97706">
+ <div class="kick"><i></i>Five · The short version</div>
+ <h2>Scroll to <em>take it apart</em>.</h2>
+ <div class="story"><div class="steps" id="steps"></div>
+ <div class="sticky"><div class="card"><div class="big2" id="bigNum"></div><div class="fine" id="bigCap"></div><div class="bar" style="margin-top:14px" id="bar"></div><div class="keyrow" id="barKey"></div></div></div></div>
+</section>
+
+<section id="limits" style="--c:#4a4f57">
+ <div class="kick"><i></i>Read this before you quote it</div>
+ <h2>What these numbers <em>do not</em> say.</h2>
+ <div class="notes">
+  <div class="card"><h3>Ownership is not use.</h3><p>Epoch counts who controls the chips. Most AI developers train and run their models on chips they rent from someone else.</p></div>
+  <div class="card"><h3>Ownership is defined loosely.</h3><p>Epoch attributes chips informally. Some capacity is jointly owned with data-center developers or investors, and some serves as collateral for loans. These figures are not a financial statement.</p></div>
+  <div class="card"><h3>These are estimates.</h3><p>They rest on company disclosures, earnings commentary and published analyst estimates. Epoch gives a range for each line. This page shows the middle estimate and does not add ranges together, because ranges do not add.</p></div>
+  <div class="card"><h3>“Other” is a large group.</h3><p>It covers owners and customers Epoch does not list separately. It is not a single company and should not be read as one.</p></div>
+  <div class="card"><h3>The page stops at Q4 2025.</h3><p>Epoch’s Q1 2026 rows so far include only Nvidia and Google designs. Showing them would make other owners look as if they shrank, so this page leaves them out.</p></div>
+  <div class="card"><h3>One source.</h3><p>This page draws on a single dataset. It has not been checked against an independent count of the same chips. <a href="https://epoch.ai/data/ai-chip-owners">Epoch AI, Data on AI chip owners</a>, licensed CC BY. Epoch’s own interactive charts are on that page.</p></div>
+ </div>
+</section>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+const D={"q":["Q1 2022","Q2 2022","Q3 2022","Q4 2022","Q1 2023","Q2 2023","Q3 2023","Q4 2023","Q1 2024","Q2 2024","Q3 2024","Q4 2024","Q1 2025","Q2 2025","Q3 2025","Q4 2025"],"owners":["Google","Microsoft","Amazon","Meta","Oracle","CoreWeave","xAI","China","Other"],"mfrs":["Nvidia","Google","Amazon","AMD","Huawei","Cambricon"],"types":[["Nvidia","A100"],["Nvidia","H100/H200"],["Nvidia","A800"],["Google","TPU v4i"],["Google","TPU v5e"],["Google","TPU v4"],["Nvidia","H800"],["Google","TPU v5p"],["Huawei","Ascend 910B"],["Huawei","Ascend 910C"],["Nvidia","H20"],["AMD","Instinct MI300A"],["AMD","Instinct MI300X"],["AMD","Instinct MI250X"],["Amazon","Trainium1"],["Amazon","Trainium2"],["Cambricon","Siyuan 590"],["Google","TPU v6e"],["Nvidia","B200"],["AMD","Instinct MI325X"],["Nvidia","B300"],["AMD","Instinct MI350X"],["Google","TPU v7"],["AMD","Instinct MI355X"],["AMD","Instinct MI308X"]],"rows":[[0,0,0,0,5700,3369,9523,18078],[2,0,0,0,5639,3345,9665,17885],[3,0,0,0,7759,4573,13410,24610],[1,0,0,0,14769,8717,24931,46839],[8,0,0,0,17812,9674,32069,55719],[7,0,0,0,9414,6099,14600,29857],[4,0,0,0,1606,754,3440,5093],[8,0,0,1,36718,20692,66209,115818],[3,0,0,1,16161,9624,27114,51256],[2,0,0,1,11699,7187,19627,37104],[0,0,0,1,11735,7065,19265,37219],[1,0,0,1,30865,18616,50664,97887],[7,0,0,1,19474,12617,30202,61763],[4,0,0,1,3381,1645,6947,10722],[0,0,1,2,511,297,878,511],[8,0,1,2,2571,1723,3842,2544],[1,0,0,2,46199,28150,75532,146521],[0,0,0,2,17567,10756,28514,55715],[8,0,0,2,62972,38566,107019,197592],[3,0,1,2,703,406,1214,703],[3,0,0,2,24051,14599,39826,76280],[2,0,1,2,514,296,876,514],[2,0,0,2,17534,10884,28907,55611],[1,0,1,2,1342,778,2304,1342],[7,0,0,2,22922,14851,35549,72697],[4,0,1,2,142,62,319,142],[4,0,0,2,5075,2502,10135,16098],[2,0,0,3,20883,13230,33866,66231],[1,0,0,3,54891,34090,88627,174086],[1,0,1,3,10027,7156,14277,10027],[3,0,1,3,5263,3708,7374,5263],[0,0,0,3,20880,13060,33556,66221],[0,0,1,3,3828,2721,5394,3828],[2,0,1,3,3836,2701,5310,3836],[8,0,0,3,77100,47680,124312,245502],[8,0,1,3,12932,9100,18330,12984],[3,0,0,3,28617,17749,46671,90758],[7,0,2,3,8870,6784,11506,28132],[7,0,0,3,22922,14851,35549,72697],[4,0,1,3,1547,873,2704,1547],[4,0,0,3,6289,3170,12134,19946],[0,0,0,4,22827,14537,36081,72396],[8,0,0,4,84183,53359,134385,262498],[3,0,1,4,13325,9768,17964,13325],[0,0,1,4,9690,7170,13082,9690],[2,0,1,4,9684,7164,13008,9684],[2,0,0,4,22803,14622,36455,72320],[3,0,0,4,31290,19765,50372,99235],[8,0,1,4,26253,17510,38353,25812],[1,0,0,4,59987,37838,95416,190247],[1,0,1,4,25357,18728,34699,25357],[0,1,3,4,2094,1279,3187,30031],[0,1,4,4,10958,6602,16310,55180],[0,1,5,4,25719,18934,33599,185089],[7,0,2,4,18111,13852,23493,57439],[7,0,0,4,22922,14851,35549,72697],[7,0,6,4,7342,5923,9136,7342],[4,0,1,4,4100,2493,6771,4100],[4,0,0,4,7160,3720,13452,22710],[5,0,1,4,4611,4611,4611,4611],[1,0,0,5,65513,41936,103014,207773],[3,0,0,5,34304,21931,54242,108796],[0,0,1,5,25355,19009,33816,25355],[8,0,0,5,90924,57797,140897,283507],[2,0,1,5,25448,18851,33538,25448],[8,0,1,5,66062,44851,96773,64949],[0,0,0,5,24916,16092,38945,79023],[3,0,1,5,34884,25986,46979,34884],[2,0,0,5,24906,16166,39337,78990],[1,0,1,5,66319,49598,89760,66319],[0,1,4,5,34937,24515,48123,175931],[0,1,5,5,34863,25417,45547,250892],[0,1,3,5,2094,1279,3187,30031],[7,0,0,5,22922,14851,35549,72697],[7,0,6,5,39258,31670,48855,39258],[7,0,2,5,26431,20216,34285,83825],[4,0,0,5,8104,4329,14996,25703],[4,0,1,5,10972,6777,17834,10972],[5,0,1,5,12112,12112,12112,12112],[1,0,0,6,70277,45459,109621,222882],[3,0,1,6,71981,53963,95903,71981],[2,0,0,6,26739,17506,41777,84803],[8,0,0,6,96409,61813,151261,300661],[0,0,0,6,26751,17379,41405,84840],[8,0,1,6,136379,91679,198674,134105],[2,0,1,6,52459,38841,69125,52459],[0,0,1,6,52387,39409,69948,52387],[1,0,1,6,137133,103021,183188,137133],[3,0,0,6,36826,23765,57657,116793],[0,1,5,6,36407,26502,47801,261998],[0,1,3,6,2094,1279,3187,30031],[0,1,4,6,84860,61474,112729,427327],[7,0,6,6,95592,77116,118960,95592],[7,0,0,6,22922,14851,35549,72697],[7,0,2,6,35419,27091,45944,112331],[4,0,1,6,22760,14255,36630,22760],[4,0,0,6,8887,4833,16290,28187],[5,0,1,6,24312,24312,24312,24312],[1,0,1,7,235326,176657,311284,235326],[8,0,0,7,97931,62228,152543,305599],[3,0,1,7,123565,92978,163742,123565],[8,0,1,7,289923,210184,397717,285268],[0,0,1,7,89768,67129,119424,89768],[1,0,0,7,71586,46370,111369,227034],[0,0,0,7,27260,17727,42120,86455],[2,0,1,7,89882,66862,118316,89882],[2,0,0,7,27246,17868,42474,86410],[3,0,0,7,37505,24298,58623,118947],[0,1,7,7,6690,3377,10431,14422],[0,1,4,7,163182,118903,214249,821723],[0,1,5,7,36407,26502,47801,261998],[0,1,3,7,2094,1279,3187,30031],[7,0,2,7,38285,29283,49662,121421],[7,0,0,7,22922,14851,35549,72697],[7,0,6,7,115430,93121,143648,115430],[4,0,1,7,45412,29541,69858,45412],[4,0,0,7,9113,4978,16657,28904],[5,0,1,7,44157,44157,44157,44157],[7,4,8,8,35379,27363,45991,100000],[7,4,9,8,9649,4877,18995,12500],[2,0,1,8,141425,105270,185317,141425],[8,0,1,8,461447,336650,629906,455749],[0,0,1,8,141015,106088,187666,141015],[2,0,0,8,27246,17868,42474,86410],[1,0,0,8,71586,46370,111369,227034],[1,0,1,8,368963,277904,491323,368963],[3,0,0,8,37505,24298,58623,118947],[3,0,1,8,194998,146773,257306,194998],[8,0,0,8,96731,61849,151140,302993],[0,0,0,8,27260,17727,42120,86455],[0,1,4,8,246366,180686,323257,1240607],[0,1,7,8,45750,33048,59945,98628],[0,1,5,8,36407,26502,47801,261998],[0,1,3,8,2094,1279,3187,30031],[7,0,0,8,22922,14851,35549,72697],[7,0,2,8,38285,29283,49662,121421],[7,0,10,8,20748,15963,26991,138719],[7,0,6,8,115430,93121,143648,115430],[8,3,11,8,3530,1109,6293,3562],[1,3,12,8,11166,7566,16244,8450],[8,3,12,8,11866,5933,19608,8980],[3,3,12,8,17633,11667,26496,13345],[8,3,13,8,5879,3954,8280,30379],[2,2,14,8,23711,10551,53138,111726],[2,2,15,8,8437,4422,15114,12854],[4,0,1,8,79268,53201,118882,79268],[4,0,0,8,9113,4978,16657,28904],[4,3,12,8,4460,3035,6591,3376],[5,0,1,8,71468,60979,86873,71468],[7,5,16,8,142,136,153,547],[7,4,8,9,70758,54726,91982,200000],[7,4,9,9,19298,9754,37990,25000],[0,0,0,9,27260,17727,42120,86455],[8,0,0,9,96356,60800,151048,306027],[2,0,1,9,204666,153253,266838,204666],[2,0,0,9,27246,17868,42474,86410],[3,0,0,9,37505,24298,58623,118947],[0,0,1,9,203878,153863,268979,203878],[3,0,1,9,281569,211424,371365,281569],[1,0,1,9,534139,404247,705664,534139],[1,0,0,9,71586,46370,111369,227034],[8,0,1,9,638591,452440,876622,639496],[0,1,5,9,36407,26502,47801,261998],[0,1,7,9,113659,82774,147640,245024],[0,1,4,9,322643,236240,421593,1624711],[0,1,3,9,2094,1279,3187,30031],[7,0,2,9,38285,29283,49662,121421],[7,0,6,9,115430,93121,143648,115430],[7,0,0,9,22922,14851,35549,72697],[7,0,10,9,54112,41633,70394,361784],[3,3,12,9,59128,42289,81522,44749],[8,3,12,9,40196,22353,59417,30421],[8,3,13,9,7149,4897,9951,36940],[8,3,11,9,14275,6855,21915,14405],[1,3,12,9,37428,27654,50208,28326],[2,2,15,9,29217,17057,46441,44512],[2,2,14,9,47423,21103,106277,223453],[4,0,1,9,121094,82502,178970,121094],[4,0,0,9,9113,4978,16657,28904],[4,3,12,9,14971,11120,19987,11330],[5,0,1,9,111466,96239,128969,111466],[7,5,16,9,357,343,386,1379],[7,4,8,10,106137,82089,137973,300000],[7,4,9,10,28947,14631,56985,37500],[8,0,0,10,106855,70114,168908,301855],[3,0,0,10,37505,24298,58623,118947],[0,0,0,10,27260,17727,42120,86455],[2,0,1,10,281626,211673,366322,281626],[1,0,1,10,733776,557648,973835,733776],[8,0,1,10,848090,567328,1194459,755414],[3,0,1,10,386911,291247,508623,386911],[1,0,0,10,71586,46370,111369,227034],[0,0,1,10,280548,212887,368331,280548],[2,0,0,10,27246,17868,42474,86410],[6,0,1,10,100000,null,null,100000],[0,1,17,10,37476,15596,66828,40395],[0,1,4,10,394774,288111,516602,1987935],[0,1,7,10,188514,138405,246503,406393],[0,1,5,10,36407,26502,47801,261998],[0,1,3,10,2094,1279,3187,30031],[7,0,10,10,94832,72963,123367,634031],[7,0,2,10,38285,29283,49662,121421],[7,0,0,10,22922,14851,35549,72697],[7,0,6,10,115430,93121,143648,115430],[8,3,13,10,8018,5570,11091,41432],[8,3,11,10,57174,43755,71687,57693],[1,3,12,10,68445,51710,89630,51800],[8,3,12,10,73260,42992,105939,55444],[3,3,12,10,108051,79650,145936,81774],[2,2,14,10,71134,31654,159416,335180],[2,2,15,10,80309,51303,114900,122350],[4,0,1,10,172548,118171,251480,172548],[4,0,0,10,9113,4978,16657,28904],[4,3,12,10,27430,20697,35989,20759],[5,0,1,10,166849,149559,182703,166849],[7,5,16,10,1020,980,1102,3944],[7,4,8,11,141516,109452,183964,400000],[7,4,9,11,38596,19508,75980,50000],[0,0,1,11,351180,267158,461583,351180],[2,0,18,11,67138,48802,93548,26573],[0,0,0,11,27260,17727,42120,86455],[0,0,18,11,54834,39503,76060,21703],[3,0,0,11,37505,24298,58623,118947],[8,0,18,11,107727,64031,183391,42381],[2,0,1,11,363037,275275,472568,363037],[2,0,0,11,27246,17868,42474,86410],[8,0,1,11,872634,580204,1276620,867382],[3,0,18,11,79051,57342,110301,31288],[1,0,1,11,917002,697821,1218295,917002],[3,0,1,11,488451,369212,639015,488451],[1,0,0,11,71586,46370,111369,227034],[8,0,0,11,96389,61539,152576,303857],[1,0,18,11,140011,101276,196157,55416],[6,0,1,11,100000,null,null,100000],[0,1,3,11,2094,1279,3187,30031],[0,1,4,11,455167,331421,599199,2292053],[0,1,17,11,200134,138432,274166,215722],[0,1,7,11,251925,186879,327161,543094],[0,1,5,11,36407,26502,47801,261998],[7,0,0,11,22922,14851,35549,72697],[7,0,2,11,38285,29283,49662,121421],[7,0,6,11,115430,93121,143648,115430],[7,0,10,11,143350,110292,186484,958411],[1,3,12,11,106473,81344,137677,80580],[8,3,12,11,113220,66715,162293,85687],[8,3,11,11,109157,88847,131405,110148],[3,3,12,11,168024,125155,224130,127163],[8,3,13,11,8713,6157,11925,45023],[2,2,15,11,205905,136741,280654,313693],[2,2,14,11,94846,42206,212555,446907],[4,0,0,11,9113,4978,16657,28904],[4,0,18,11,37740,26273,53413,14937],[4,0,1,11,221173,153551,315799,221173],[4,3,12,11,42580,32241,55056,32225],[5,0,1,11,241168,241168,241168,241168],[7,5,16,11,6468,6209,6985,25000],[7,4,8,12,158333,121399,207847,450000],[7,4,9,12,153743,116707,211991,200000],[3,0,0,12,37505,24298,58623,118947],[1,0,0,12,71586,46370,111369,227034],[1,0,18,12,479145,356254,643913,189645],[3,0,1,12,539962,409820,705678,539962],[0,0,0,12,27260,17727,42120,86455],[8,0,18,12,380551,237356,615001,149528],[8,0,0,12,96380,62185,152325,303447],[2,0,18,12,241792,180715,325890,95701],[3,0,18,12,285254,212672,385002,112903],[0,0,18,12,197978,145901,264770,78359],[1,0,1,12,1003644,764637,1329334,1003644],[2,0,1,12,407224,308300,529478,407224],[8,0,1,12,822746,501915,1258663,816773],[2,0,0,12,27246,17868,42474,86410],[0,0,1,12,386732,294408,507857,386732],[6,0,1,12,200000,null,null,200000],[0,1,4,12,474983,346624,625121,2391837],[0,1,3,12,2094,1279,3187,30031],[0,1,7,12,297399,219789,384835,641125],[0,1,17,12,580764,434586,742423,625998],[0,1,5,12,36407,26502,47801,261998],[7,0,6,12,115430,93121,143648,115430],[7,0,10,12,197446,151914,256859,1320088],[7,0,0,12,22922,14851,35549,72697],[7,0,2,12,38285,29283,49662,121421],[8,3,11,12,113781,93364,136402,114813],[3,3,19,12,17913,9912,32651,13634],[1,3,12,12,132895,99827,175358,100577],[8,3,13,12,8713,6157,11925,45023],[3,3,12,12,216213,160275,291186,163633],[8,3,19,12,9334,11,20276,7105],[1,3,19,12,9836,5015,18200,7487],[8,3,12,12,138666,74554,205126,104945],[2,2,14,12,94846,42206,212555,446907],[2,2,15,12,345611,281847,414708,526532],[4,0,0,12,9113,4978,16657,28904],[4,0,18,12,162483,118125,223141,64311],[4,0,1,12,249449,175152,352837,249449],[4,3,12,12,54283,39073,75134,41082],[4,3,19,12,4213,1759,9979,3206],[5,0,18,12,21225,18024,24676,8401],[5,0,1,12,269530,267367,271489,269530],[7,5,16,12,11335,10634,13623,43817],[7,4,9,13,268890,213906,348002,350000],[7,4,8,13,175150,133346,231730,500000],[2,0,1,13,435022,329780,564748,435022],[3,0,20,13,75304,54432,104822,29805],[0,0,0,13,27260,17727,42120,86455],[8,0,20,13,149881,103473,215311,63075],[8,0,18,13,588625,376236,906886,247715],[2,0,18,13,377915,284070,505379,149578],[1,0,20,13,127497,91709,178416,50463],[1,0,18,13,746152,560264,995341,295327],[3,0,0,13,37505,24298,58623,118947],[1,0,0,13,71586,46370,111369,227034],[3,0,18,13,446277,334862,596467,176636],[0,0,1,13,409791,311781,537981,409791],[1,0,1,13,1059443,807558,1399949,1059443],[8,0,0,13,91032,57681,142040,306969],[8,0,1,13,821794,496944,1257872,873779],[0,0,18,13,309653,231323,411043,122560],[0,0,20,13,52400,37348,72220,20740],[3,0,1,13,573324,435201,748724,573324],[2,0,20,13,63523,45890,88099,25142],[2,0,0,13,27246,17868,42474,86410],[0,1,5,13,36407,26502,47801,261998],[0,1,3,13,2094,1279,3187,30031],[0,1,4,13,474983,346624,625121,2391837],[0,1,7,13,311807,229626,404155,672187],[0,1,17,13,1201151,918592,1489296,1294704],[6,0,1,13,200000,null,null,200000],[7,0,10,13,220284,169485,286569,1472781],[7,0,0,13,22922,14851,35549,72697],[7,0,6,13,115430,93121,143648,115430],[7,0,2,13,38285,29283,49662,121421],[3,3,19,13,33213,19947,56276,25280],[8,3,13,13,8713,6157,11925,45023],[8,3,19,13,17077,2265,34651,12998],[3,3,21,13,4032,1506,7623,1729],[1,3,19,13,18045,10256,31384,13735],[3,3,12,13,242618,178612,326132,183618],[8,3,21,13,2009,7,4851,862],[8,3,11,13,113781,93364,136402,114813],[1,3,21,13,2157,801,4287,925],[8,3,12,13,152185,79296,227217,115176],[1,3,12,13,146994,109670,196351,111248],[2,2,14,13,94846,42206,212555,446907],[2,2,15,13,508146,442938,578253,774150],[4,0,0,13,9113,4978,16657,28904],[4,0,20,13,49291,33840,72431,19509],[4,0,18,13,266338,194578,364450,105416],[4,0,1,13,271240,191206,380939,271240],[4,3,19,13,7976,3738,16815,6070],[4,3,21,13,931,301,2337,399],[4,3,12,13,60787,42859,86411,46004],[5,0,18,13,61925,56533,67531,24510],[5,0,1,13,279690,276793,282639,279690],[7,5,16,13,19084,17681,24190,73770],[7,4,9,14,384037,311105,484013,500000],[7,4,8,14,191967,145293,255613,550000],[1,0,1,14,1088658,830243,1437884,1088658],[2,0,0,14,27246,17868,42474,86410],[3,0,1,14,591275,448875,770352,591275],[3,0,0,14,37505,24298,58623,118947],[1,0,0,14,71586,46370,111369,227034],[8,0,0,14,103141,65260,157802,307961],[0,0,0,14,27260,17727,42120,86455],[0,0,1,14,421508,320799,553378,421508],[8,0,1,14,949955,584891,1442270,894348],[3,0,18,14,567872,430430,751902,224763],[0,0,18,14,386809,290416,509927,153099],[2,0,18,14,473043,358325,629489,187230],[1,0,20,14,433629,320592,583394,171630],[3,0,20,14,262408,194707,356680,103861],[1,0,18,14,945553,713829,1250138,374249],[2,0,20,14,209687,155449,283949,82994],[2,0,1,14,449302,340621,582751,449302],[8,0,18,14,538968,228059,1000468,200836],[0,0,20,14,170239,126960,228228,67380],[8,0,20,14,638623,465629,872554,237971],[6,0,1,14,200000,null,null,200000],[6,0,18,14,350000,null,null,140000],[0,1,5,14,36407,26502,47801,261998],[0,1,3,14,2094,1279,3187,30031],[0,1,7,14,311807,229626,404155,672187],[0,1,22,14,120224,55212,185567,51565],[0,1,17,14,1887421,1450722,2324471,2034427],[0,1,4,14,474983,346624,625121,2391837],[7,0,6,14,115430,93121,143648,115430],[7,0,2,14,38285,29283,49662,121421],[7,0,0,14,22922,14851,35549,72697],[7,0,10,14,222844,171455,289900,1489899],[1,3,12,14,161616,119614,217204,122313],[1,3,19,14,24197,13907,41323,18417],[3,3,12,14,268958,197570,362621,203551],[3,3,19,14,44387,26747,74072,33785],[8,3,11,14,113781,93364,136402,114813],[8,3,19,14,22824,4043,45352,17373],[8,3,13,14,8713,6157,11925,45023],[1,3,21,14,21662,13572,34478,9291],[8,3,12,14,165765,83181,249830,125454],[3,3,21,14,40009,26399,59404,17160],[8,3,21,14,21261,1096,39180,9119],[1,3,23,14,7287,3988,12450,2865],[8,3,23,14,6969,144,14229,2740],[3,3,23,14,13231,7807,21657,5202],[2,2,14,14,94846,42206,212555,446907],[2,2,15,14,697972,624827,774743,1063346],[4,0,18,14,342899,252806,463278,135719],[4,0,0,14,9113,4978,16657,28904],[4,0,1,14,282562,200001,395110,282562],[4,0,20,14,167508,121686,232380,66299],[4,3,23,14,3109,1419,6826,1222],[4,3,21,14,9478,4716,19065,4065],[4,3,12,14,67128,46855,97498,50804],[4,3,19,14,10759,5125,21758,8189],[5,0,20,14,45818,16015,63034,18135],[5,0,1,14,293273,287808,301327,293273],[5,0,18,14,130297,114392,152641,51572],[7,5,16,14,26647,24556,34503,103005],[7,4,8,15,208784,157240,279496,600000],[7,4,9,15,499184,408304,620024,650000],[0,0,18,15,467026,352710,613043,184848],[8,0,18,15,820808,437364,1329167,325188],[1,0,18,15,1160893,880700,1529235,459481],[1,0,1,15,1093460,834492,1444563,1093460],[1,0,20,15,818295,615186,1088514,323881],[2,0,18,15,566887,432073,752592,224373],[3,0,0,15,37505,24298,58623,118947],[0,0,1,15,423372,322331,555798,423372],[1,0,0,15,71586,46370,111369,227034],[0,0,0,15,27260,17727,42120,86455],[3,0,1,15,594470,451396,774476,594470],[8,0,0,15,96405,62719,149703,306041],[2,0,20,15,376781,282234,505786,149129],[3,0,18,15,703618,534302,928048,278492],[3,0,20,15,504337,376532,679802,199616],[0,0,20,15,312694,235863,416671,123764],[8,0,20,15,1152728,824870,1562143,456688],[2,0,1,15,451830,342471,585636,451830],[2,0,0,15,27246,17868,42474,86410],[8,0,1,15,904051,551720,1355863,904920],[6,0,18,15,350000,null,null,140000],[6,0,1,15,200000,null,null,200000],[0,1,3,15,2094,1279,3187,30031],[0,1,5,15,36407,26502,47801,261998],[0,1,4,15,474983,346624,625121,2391837],[0,1,7,15,311807,229626,404155,672187],[0,1,17,15,2290602,1747688,2831917,2469009],[0,1,22,15,686694,496490,902586,294531],[7,0,0,15,22922,14851,35549,72697],[7,0,10,15,222844,171455,289900,1489899],[7,0,6,15,115430,93121,143648,115430],[7,0,2,15,38285,29283,49662,121421],[8,3,13,15,8713,6157,11925,45023],[8,3,19,15,26688,5241,51908,20313],[8,3,21,15,39641,6933,69887,17002],[3,3,19,15,51836,31727,85181,39455],[3,3,21,15,75341,52843,107900,32314],[7,3,24,15,10523,8605,12837,31859],[3,3,12,15,275352,202004,370780,208391],[8,3,23,15,28523,3180,51424,11215],[1,3,23,15,28852,18559,45276,11344],[3,3,23,15,53666,36517,78551,21101],[1,3,19,15,28117,16536,47354,21401],[1,3,12,15,164927,122225,222697,124819],[1,3,21,15,40608,27115,61871,17417],[8,3,12,15,169112,84104,254825,127986],[8,3,11,15,113781,93364,136402,114813],[2,2,15,15,919135,826501,1012478,1400284],[2,2,14,15,94846,42206,212555,446907],[4,0,20,15,311577,228706,429655,123322],[4,0,0,15,9113,4978,16657,28904],[4,0,1,15,284484,201500,397671,284484],[4,0,18,15,424452,313779,572335,167998],[4,3,23,15,12763,6575,24592,5018],[4,3,19,15,12641,6205,25046,9621],[4,3,21,15,18104,9710,33435,7765],[4,3,12,15,68714,47760,100003,52003],[5,0,20,15,267637,229194,304822,105932],[5,0,18,15,262506,233168,296808,103901],[5,0,1,15,301187,294397,311084,301187],[7,5,16,15,34925,32079,45788,135000]]};
+const Q=D.q,NQ=Q.length,LAST=NQ-1;
+const OC={Google:'#0d9488',Microsoft:'#db2777',Amazon:'#ea580c',Meta:'#6366f1',Oracle:'#d97706',CoreWeave:'#16a34a',xAI:'#111111',China:'#dc2626',Other:'#666b73'};
+const MC={Nvidia:'#65a30d',Google:'#0d9488',Amazon:'#ea580c',AMD:'#2563eb',Huawei:'#dc2626',Cambricon:'#be185d'};
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=v=>v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?Math.round(v/1e3)+'K':String(Math.round(v));
+const fmt1=v=>v>=1e6?(v/1e6).toFixed(1)+'M':fmt(v);
+const pct=v=>(v*100<10?(v*100).toFixed(1):Math.round(v*100))+'%';
+// aggregate
+const O=D.owners.length;
+const val=Array.from({length:O},()=>Array(NQ).fill(0));
+const mv=Array.from({length:O},()=>Array.from({length:D.mfrs.length},()=>Array(NQ).fill(0)));
+D.rows.forEach(r=>{val[r[0]][r[3]]+=r[4];mv[r[0]][r[1]][r[3]]+=r[4]});
+const tot=q=>val.reduce((s,a)=>s+a[q],0);
+const order=[...Array(O).keys()].sort((a,b)=>val[b][LAST]-val[a][LAST]);
+const oname=i=>D.owners[i];
+// tooltip
+const tip=$('#tip');
+function showTip(html,x,y){tip.innerHTML=html;tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;let l=x+16,t=y+16;if(l+w>innerWidth-8)l=x-w-16;if(l<8)l=8;if(t+h>innerHeight-8)t=y-h-16;if(t<8)t=8;tip.style.left=l+'px';tip.style.top=t+'px'}
+function hideTip(){tip.classList.remove('on')}
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+// hero
+const T=tot(LAST);const top4=['Google','Microsoft','Meta','Amazon'];
+const top4v=top4.reduce((s,n)=>s+val[D.owners.indexOf(n)][LAST],0);
+const nvTot=D.rows.filter(r=>r[3]==LAST&&D.mfrs[r[1]]=='Nvidia').reduce((s,r)=>s+r[4],0);
+$('#deck').textContent=`A handful of companies hold most of the world’s AI computing power, and most of it is Nvidia hardware. Epoch AI estimates who owns what. This page turns that estimate into five ways of looking at it, from the first quarter of 2022 to the last quarter of 2025.`;
+$('#ticker').innerHTML=[[fmt1(T),'H100-equivalents owned by the major owners and customer groups Epoch tracks, end of '+Q[LAST]],[pct(top4v/T),'held by Google, Microsoft, Meta and Amazon together'],[pct(nvTot/T),'is Nvidia-designed. Most of the rest is Google’s own chips'],[(T/tot(LAST-4)).toFixed(1)+'×','growth in one year, from '+Q[LAST-4]+' to '+Q[LAST]]].map((x,i)=>`<div style="--c:${['#0d9488','#db2777','#65a30d','#d97706'][i]}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+// ---------- 1 RIVER
+let rmode='flow',riso=null;
+const rsvg=$('#river-svg'),RW=1000,RH=440,ML=58,MR=16,MT=16,MB=34;
+function cr(pts){let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;const t=.18;d+=`C${p1[0]+(p2[0]-p0[0])*t},${p1[1]+(p2[1]-p0[1])*t} ${p2[0]-(p3[0]-p1[0])*t},${p2[1]-(p3[1]-p1[1])*t} ${p2[0]},${p2[1]}`}return d}
+const rord=[...order].reverse(); // bottom to top: smallest at bottom? keep biggest on top
+function riverData(){const s=rord.filter(i=>true);const rows=[];for(let q=0;q<NQ;q++){const tt=tot(q);let base=rmode=='flow'?-tt/2:0;const o={};s.forEach(i=>{const v=val[i][q];const a=base,b=base+v;o[i]=[a,b];base=b});rows.push(o)}return{s,rows}}
+function drawRiver(){const {s,rows}=riverData();rsvg.innerHTML='';
+ let lo=0,hi=0;rows.forEach((o,q)=>{s.forEach(i=>{lo=Math.min(lo,o[i][0]);hi=Math.max(hi,o[i][1])})});
+ if(rmode=='share'){lo=0;hi=1}
+ const x=q=>ML+q*(RW-ML-MR)/(NQ-1),Y=v=>{const t=rmode=='share'?v:v;return MT+(hi-t)/(hi-lo)*(RH-MT-MB)};
+ const sc=q=>rmode=='share'?1/tot(q):1;
+ // grid
+ const ticks=rmode=='share'?[0,.25,.5,.75,1]:rmode=='stack'?[0,5e6,1e7,1.5e6*10,2e7].filter(v=>v<=hi*1.02):[-1e7,-5e6,0,5e6,1e7].filter(v=>v>=lo&&v<=hi);
+ ticks.forEach(v=>{el('line',{x1:ML,x2:RW-MR,y1:Y(v),y2:Y(v),stroke:'rgba(17,17,17,.08)'},rsvg);const t=el('text',{x:ML-8,y:Y(v)+4,'text-anchor':'end',class:'axis'},rsvg);t.textContent=rmode=='share'?Math.round(v*100)+'%':rmode=='flow'?(Math.abs(v)>=1e6?(Math.abs(v)/1e6)+'M':'0'):(v?(v/1e6)+'M':'0')});
+ for(let q=0;q<NQ;q+=(innerWidth<600?3:1)){const t=el('text',{x:x(q),y:RH-10,'text-anchor':'middle',class:'axis'},rsvg);t.textContent=Q[q].replace(' 20',' ’')}
+ const g=el('g',{},rsvg);
+ s.slice().reverse().forEach(i=>{const up=[],dn=[];rows.forEach((o,q)=>{up.push([x(q),Y(o[i][1]*sc(q))]);dn.push([x(q),Y(o[i][0]*sc(q))])});
+  const d=cr(up)+'L'+dn[dn.length-1].join(',')+cr(dn.slice().reverse()).replace(/^M[^C]*/,'');
+  const p=el('path',{d,fill:OC[oname(i)],opacity:riso==null||riso==i?.92:.12,stroke:'#faf8f4','stroke-width':1,'data-i':i},g);p.style.transition='opacity .25s'});
+ const sl=el('line',{y1:MT,y2:RH-MB,stroke:'#111111','stroke-width':1.5,opacity:0},rsvg);const ov=el('rect',{x:ML,y:0,width:RW-ML-MR,height:RH,fill:'transparent',style:'cursor:crosshair'},rsvg);
+ function at(cx,cy,evt){const b=rsvg.getBoundingClientRect();const px=(cx-b.left)/b.width*RW;let q=Math.round((px-ML)/(RW-ML-MR)*(NQ-1));q=Math.max(0,Math.min(NQ-1,q));sl.setAttribute('x1',x(q));sl.setAttribute('x2',x(q));sl.setAttribute('opacity',.9);
+  const tt=tot(q);const list=order.filter(i=>val[i][q]>0).map(i=>`<div class="r"><span><i style="background:${OC[oname(i)]}"></i>${oname(i)}</span><span>${fmt(val[i][q])} · ${pct(val[i][q]/tt)}</span></div>`).join('');
+  showTip(`<b>${Q[q]}</b> · total ${fmt(tt)} H100e${list}<small>Median estimate. Cumulative chips owned.</small>`,cx,cy);return q}
+ ov.addEventListener('mousemove',e=>at(e.clientX,e.clientY));ov.addEventListener('mouseleave',()=>{sl.setAttribute('opacity',0);hideTip()});
+ ov.addEventListener('touchstart',e=>{const t=e.touches[0];at(t.clientX,t.clientY)},{passive:true});ov.addEventListener('touchmove',e=>{const t=e.touches[0];at(t.clientX,t.clientY)},{passive:true});
+}
+$('#riverLede').textContent=`Cumulative compute owned, in H100-equivalents. From ${fmt(tot(0))} in ${Q[0]} to ${fmt1(T)} in ${Q[LAST]}. Switch between the river, a stacked version, and each owner’s share of the total.`;
+$('#riverLegend').innerHTML=order.map(i=>`<button style="--k:${OC[oname(i)]}" data-i="${i}" aria-pressed="false"><i></i>${oname(i)}</button>`).join('');
+$('#riverLegend').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;riso=riso==i?null:i;document.querySelectorAll('#riverLegend button').forEach(x=>x.setAttribute('aria-pressed',String(riso!=null&&+x.dataset.i==riso)));drawRiver()});
+$('#riverMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rmode=b.dataset.m;document.querySelectorAll('#riverMode button').forEach(x=>x.setAttribute('aria-pressed',String(x==b)));drawRiver()});
+rsvg.addEventListener('keydown',e=>{});
+drawRiver();
+$('#riverTable').innerHTML='<table><tr><th>Quarter</th>'+order.map(i=>`<th>${oname(i)}</th>`).join('')+'<th>Total</th></tr>'+Q.map((q,k)=>`<tr><td>${q}</td>`+order.map(i=>`<td>${val[i][k]?fmt(val[i][k]):'–'}</td>`).join('')+`<td>${fmt(tot(k))}</td></tr>`).join('')+'</table>';
+// ---------- 2 RACE
+const rb=$('#race-box');const RH2=38;rb.style.height=(O*RH2)+'px';
+const rrows=order.map(i=>{const d=document.createElement('div');d.className='rrow';d.style.setProperty('--k',OC[oname(i)]);d.innerHTML=`<div class="nm">${oname(i)}</div><div class="bw"></div><div class="vl"></div>`;d.setAttribute('tabindex','0');rb.appendChild(d);return{i,d}});
+let rq=LAST,playing=null;
+function drawRace(q){rq=q;$('#qlab').textContent=Q[q];$('#qrange').value=q;const sorted=order.slice().sort((a,b)=>val[b][q]-val[a][q]);const avail=rb.clientWidth-110-100;const maxQ=Math.max(...order.map(i=>val[i][q]));
+ rrows.forEach(({i,d})=>{const k=sorted.indexOf(i),v=val[i][q];d.style.transform=`translateY(${k*RH2}px)`;const w=Math.max(2,v/maxQ*avail);d.querySelector('.bw').style.width=w+'px';const vl=d.querySelector('.vl');vl.style.left=(110+w+8)+'px';vl.textContent=v?fmt(v)+' · '+pct(v/tot(q)):'not yet tracked';d.classList.toggle('off',!v);
+  d.onmousemove=e=>{const t=D.rows.filter(r=>r[0]==i&&r[3]==q).sort((a,b)=>b[4]-a[4]).slice(0,4).map(r=>`<div class="r"><span>${esc(D.types[r[2]][1])}</span><span>${fmt(r[4])}</span></div>`).join('');showTip(`<b>${oname(i)}</b> · ${Q[q]}<br>${fmt(v)} H100e${t?'<br>Largest chip lines:'+t:''}`,e.clientX,e.clientY)};d.onmouseleave=hideTip})}
+function play(){if(playing){clearInterval(playing);playing=null;$('#play').textContent='▶ Play';return}if(rq>=LAST)drawRace(0);$('#play').textContent='❚❚ Pause';playing=setInterval(()=>{if(rq>=LAST){clearInterval(playing);playing=null;$('#play').textContent='▶ Play';return}drawRace(rq+1)},750)}
+$('#play').onclick=play;$('#qrange').max=LAST;$('#qrange').oninput=e=>{if(playing)play();drawRace(+e.target.value)};
+addEventListener('resize',()=>drawRace(rq));drawRace(LAST);
+// ---------- 3 SANKEY
+const sk=$('#sk');$('#sqrange').max=LAST;
+function drawSankey(q){$('#sqlab').textContent=Q[q];sk.innerHTML='';sk.classList.remove('has');
+ const W=1000,H=520,top=20,gap=7,nx=[0,400,930],nw=14;
+ // type totals
+ const tv={};D.rows.filter(r=>r[3]==q&&r[4]>0).forEach(r=>{tv[r[2]]=(tv[r[2]]||0)+r[4]});const total=Object.values(tv).reduce((a,b)=>a+b,0);
+ let types=Object.keys(tv).map(Number);const keep=types.filter(t=>tv[t]/total>=.02);const smallByMfr={};types.filter(t=>!keep.includes(t)).forEach(t=>{const m=D.types[t][0];smallByMfr[m]=(smallByMfr[m]||0)+tv[t]});
+ // nodes
+ const mfrIdx=m=>D.mfrs.indexOf(m);
+ const tn=[];keep.forEach(t=>tn.push({id:'t'+t,label:D.types[t][1],mfr:D.types[t][0],v:tv[t],tl:[t]}));Object.keys(smallByMfr).forEach(m=>tn.push({id:'s'+m,label:'Smaller '+m+' lines',mfr:m,v:smallByMfr[m],tl:types.filter(t=>!keep.includes(t)&&D.types[t][0]==m)}));
+ tn.sort((a,b)=>mfrIdx(a.mfr)-mfrIdx(b.mfr)||b.v-a.v);
+ const mv2={};tn.forEach(n=>mv2[n.mfr]=(mv2[n.mfr]||0)+n.v);const mn=Object.keys(mv2).sort((a,b)=>mv2[b]-mv2[a]).map(m=>({id:'m'+m,label:m,v:mv2[m],c:MC[m]}));
+ tn.sort((a,b)=>mn.findIndex(x=>x.label==a.mfr)-mn.findIndex(x=>x.label==b.mfr)||b.v-a.v);
+ const ov2={};D.rows.filter(r=>r[3]==q&&r[4]>0).forEach(r=>ov2[r[0]]=(ov2[r[0]]||0)+r[4]);
+ const on=Object.keys(ov2).map(Number).sort((a,b)=>ov2[b]-ov2[a]).map(i=>({id:'o'+i,label:oname(i),v:ov2[i],c:OC[oname(i)],oi:i}));
+ const cols=[mn,tn,on];const scale=Math.min(...cols.map(c=>(H-top-gap*(c.length-1))/total));
+ cols.forEach((c,ci)=>{const used=c.reduce((s,n)=>s+n.v*scale,0)+gap*(c.length-1);let y=top+(H-top-used)/2;c.forEach(n=>{n.x=nx[ci];n.y=y;n.h=n.v*scale;n.out=n.y;n.inn=n.y;y+=n.h+gap})});
+ const byId={};cols.flat().forEach(n=>byId[n.id]=n);
+ tn.forEach(n=>{n.c=MC[n.mfr]});
+ const links=[];
+ tn.forEach(n=>links.push({s:byId['m'+n.mfr],t:n,v:n.v,c:MC[n.mfr],lab:`${n.mfr} → ${n.label}`}));
+ tn.forEach(n=>{const per={};D.rows.filter(r=>r[3]==q&&r[4]>0&&n.tl.includes(r[2])).forEach(r=>per[r[0]]=(per[r[0]]||0)+r[4]);on.forEach(o=>{if(per[o.oi])links.push({s:n,t:o,v:per[o.oi],c:MC[n.mfr],lab:`${n.label} → ${o.label}`})})});
+ const L1=links.filter(l=>l.s.id[0]=='m'),L2=links.filter(l=>l.s.id[0]!='m');
+ [L1,L2].forEach(L=>{const order2=(a,b)=>a.t.y-b.t.y;L.sort((a,b)=>a.s.y-b.s.y||order2(a,b));L.forEach(l=>{l.sy=l.s.out;l.s.out+=l.v*scale});L.sort((a,b)=>a.t.y-b.t.y||a.s.y-b.s.y);L.forEach(l=>{l.ty=l.t.inn;l.t.inn+=l.v*scale})});
+ const g=el('g',{},sk);const lks=[];
+ links.forEach(l=>{const x0=l.s.x+nw,x1=l.t.x,w=l.v*scale,xm=(x0+x1)/2;const p=el('path',{class:'lk',d:`M${x0},${l.sy+w/2}C${xm},${l.sy+w/2} ${xm},${l.ty+w/2} ${x1},${l.ty+w/2}`,stroke:l.c,'stroke-width':Math.max(1,w)},g);l.p=p;lks.push(l);
+  p.addEventListener('mousemove',e=>showTip(`<b>${esc(l.lab)}</b><br>${fmt(l.v)} H100e · ${pct(l.v/total)} of all`,e.clientX,e.clientY));p.addEventListener('mouseleave',hideTip)});
+ cols.forEach((c,ci)=>c.forEach(n=>{const r=el('rect',{class:'n',x:n.x,y:n.y,width:nw,height:Math.max(2,n.h),rx:3,fill:n.c||MC[n.mfr],tabindex:0},sk);
+  const hi=on=>{sk.classList.toggle('has',on);lks.forEach(l=>l.p.classList.toggle('hi',on&&(l.s==n||l.t==n||(ci==0&&l.s.id[0]=='t'&&l.s.mfr==n.label)||(ci==2&&false)||(ci==1&&false))))};
+  const relate=(on)=>{sk.classList.toggle('has',on);const set=new Set();if(on){const walk=(node,dir)=>{lks.forEach(l=>{if(dir>=0&&l.s==node&&!set.has(l)){set.add(l);walk(l.t,1)}if(dir<=0&&l.t==node&&!set.has(l)){set.add(l);walk(l.s,-1)}})};walk(n,0)}lks.forEach(l=>l.p.classList.toggle('hi',set.has(l)))};
+  r.addEventListener('mouseenter',e=>{relate(true);showTip(`<b>${esc(n.label)}</b><br>${fmt(n.v)} H100e · ${pct(n.v/total)}`,e.clientX,e.clientY)});r.addEventListener('mousemove',e=>showTip(`<b>${esc(n.label)}</b><br>${fmt(n.v)} H100e · ${pct(n.v/total)}`,e.clientX,e.clientY));r.addEventListener('mouseleave',()=>{relate(false);hideTip()});r.addEventListener('focus',()=>relate(true));r.addEventListener('blur',()=>relate(false));
+  if(n.h>11){const t=el('text',{x:ci==2?n.x-8:n.x+nw+8,y:n.y+n.h/2+4,'text-anchor':ci==2?'end':'start'},sk);t.textContent=n.label+(n.h>26?' · '+fmt1(n.v):'')}}));
+ ['Designer','Chip model','Owner'].forEach((s,i)=>{const t=el('text',{x:i==2?nx[i]+nw:nx[i],y:12,'text-anchor':i==2?'end':'start',class:'axis'},sk);t.textContent=s.toUpperCase()});
+}
+$('#sqrange').oninput=e=>drawSankey(+e.target.value);drawSankey(LAST);
+// ---------- 4 TREEMAP
+let tq=LAST,tdrill=null;
+function squarify(items,x,y,w,h){const res=[];const tv=items.reduce((s,i)=>s+i.v,0);let rest=items.slice().sort((a,b)=>b.v-a.v).map(i=>({...i,a:i.v/tv*w*h}));
+ function worst(row,side){const s=row.reduce((a,b)=>a+b.a,0);const mx=Math.max(...row.map(r=>r.a)),mn=Math.min(...row.map(r=>r.a));return Math.max(side*side*mx/(s*s),s*s/(side*side*mn))}
+ while(rest.length){const side=Math.min(w,h);let row=[rest[0]];let i=1;while(i<rest.length&&worst(row.concat(rest[i]),side)<=worst(row,side)){row.push(rest[i]);i++}rest=rest.slice(row.length);const s=row.reduce((a,b)=>a+b.a,0);
+  if(w>=h){const rw=s/h;let yy=y;row.forEach(r=>{const rh=r.a/rw;res.push({...r,x,y:yy,w:rw,h:rh});yy+=rh});x+=rw;w-=rw}else{const rh=s/w;let xx=x;row.forEach(r=>{const rw=r.a/rh;res.push({...r,x:xx,y:y,w:rw,h:rh});xx+=rw});y+=rh;h-=rh}}
+ return res}
+function drawTm(){const s=$('#tm');s.innerHTML='';const TH=innerWidth<700?820:520;s.setAttribute('viewBox','0 0 1000 '+TH);let items;const q=tq;
+ if(tdrill==null){items=order.filter(i=>val[i][q]>0).map(i=>({v:val[i][q],label:oname(i),c:OC[oname(i)],i}));$('#crumbs').textContent='All owners · '+Q[q]+' · click a block to open it'}
+ else{const m={};D.rows.filter(r=>r[0]==tdrill&&r[3]==q&&r[4]>0).forEach(r=>{m[r[2]]=r});items=Object.values(m).map(r=>({v:r[4],label:D.types[r[2]][1],c:MC[D.types[r[2]][0]],r,mf:D.types[r[2]][0]}));$('#crumbs').innerHTML=`<button id="bk">All owners</button> › ${oname(tdrill)} · ${Q[q]} · colors show the chip designer`;$('#bk').onclick=()=>{tdrill=null;drawTm()}}
+ const T2=items.reduce((a,b)=>a+b.v,0);
+ squarify(items,0,0,1000,TH).forEach(n=>{const g=el('g',{},s);const r=el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:6,fill:n.c,tabindex:0},g);
+  const html=()=>tdrill==null?`<b>${n.label}</b> · ${Q[q]}<br>${fmt(n.v)} H100e · ${pct(n.v/T2)} of all<small>Click to see its chip models</small>`:`<b>${esc(n.label)}</b> (${n.mf}) · ${Q[q]}<br>${fmt(n.v)} H100e · ${pct(n.v/T2)} of ${oname(tdrill)}${n.r[5]!=null?`<br>Epoch’s range: ${fmt(n.r[5])} to ${fmt(n.r[6])}`:''}${n.r[7]?`<br>About ${fmt(n.r[7])} chips`:''}`;
+  r.addEventListener('mousemove',e=>showTip(html(),e.clientX,e.clientY));r.addEventListener('mouseleave',hideTip);r.addEventListener('focus',()=>{const b=r.getBoundingClientRect();showTip(html(),b.left+b.width/2,b.top+b.height/2)});r.addEventListener('blur',hideTip);
+  if(tdrill==null){const go=()=>{tdrill=n.i;hideTip();drawTm()};r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})}
+  if(n.w>70&&n.h>34){const t=el('text',{x:n.x+10,y:n.y+22,'font-size':n.w>150?17:13},g);t.textContent=n.label;if(n.h>52){const t2=el('text',{x:n.x+10,y:n.y+41,'font-size':12,'font-weight':500},g);t2.textContent=fmt(n.v)+' · '+pct(n.v/T2)}}})}
+const tmq=[LAST-12,LAST-8,LAST-4,LAST];$('#tmQ').innerHTML=tmq.map(q=>`<button data-q="${q}" aria-pressed="${q==LAST}">${Q[q]}</button>`).join('');
+$('#tmQ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tq=+b.dataset.q;document.querySelectorAll('#tmQ button').forEach(x=>x.setAttribute('aria-pressed',String(x==b)));drawTm()});drawTm();let _w=innerWidth;addEventListener('resize',()=>{if((_w<700)!=(innerWidth<700)){_w=innerWidth;drawTm()}});
+// ---------- 5 STORY
+const own=n=>D.owners.indexOf(n);
+const mshare=(oi,m)=>mv[oi][D.mfrs.indexOf(m)][LAST];
+const owned=order.map(i=>({l:oname(i),v:val[i][LAST],c:OC[oname(i)]}));
+const dsg=D.mfrs.map((m,mi)=>({l:m,v:val.reduce((s,_,oi)=>s+mv[oi][mi][LAST],0),c:MC[m]})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+const own2=[];order.forEach(i=>{const n=oname(i);const self=(n=='Google'||n=='Amazon')?mshare(i,n):0;if(self>0){own2.push({l:n+' (own chips)',v:self,c:OC[n]});own2.push({l:n+' (Nvidia & others)',v:val[i][LAST]-self,c:OC[n]+'88'})}else own2.push({l:n,v:val[i][LAST],c:OC[n]})});
+const layers=[[{l:'All tracked owners',v:T,c:'#0d9488'}],owned,dsg,own2];
+const gS=mshare(own('Google'),'Google')/val[own('Google')][LAST],aS=mshare(own('Amazon'),'Amazon')/val[own('Amazon')][LAST];
+const otherShare=val[own('Other')][LAST]/T;
+const stepsT=[
+ ['One number',`By the end of ${Q[LAST]}, Epoch estimates the major owners and customer groups it tracks held about ${fmt1(T)} H100-equivalents. One H100-equivalent is the computing speed of a single Nvidia H100 chip, on paper.`],
+ ['Split by owner',`Google, Microsoft, Meta and Amazon hold ${pct(top4v/T)} between them. “Other” is ${pct(otherShare)}: owners and customers Epoch does not list one by one.`],
+ ['Split by chip designer',`Nvidia designed ${pct(nvTot/T)} of the total. Most of the rest comes from Google’s own chips, then AMD, Amazon and Chinese designers.`],
+ ['Some owners build their own',`${pct(gS)} of Google’s compute is on chips Google designed. For Amazon the figure is ${pct(aS)}. Chinese owners lean on Huawei and Cambricon. Everyone else depends almost entirely on Nvidia and AMD.`],
+ ['Owning is not using',`Epoch counts who controls the chips, not who runs which model on them. Most AI developers rent. Treat these figures as a map of ownership, not of who is ahead in AI.`]];
+$('#steps').innerHTML=stepsT.map((s,i)=>`<div class="step${i==0?' on':''}" data-s="${i}"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const bar=$('#bar');bar.innerHTML=layers.map((L,i)=>`<div class="layer${i==0?' on':''}">`+L.map(x=>`<div style="--w:${x.v};--k:${x.c}" data-tip="${esc(x.l)} · ${fmt(x.v)} · ${pct(x.v/T)}" title="${esc(x.l)} · ${fmt(x.v)} · ${pct(x.v/T)}">${x.v/T>.07?esc(x.l.length>14?x.l.split(' ')[0]:x.l):''}</div>`).join('')+'</div>').join('');
+function setStep(i){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s==i));const li=Math.min(i,3);bar.querySelectorAll('.layer').forEach((l,k)=>l.classList.toggle('on',k==li));const L=layers[li];$('#barKey').innerHTML=L.slice(0,9).map(x=>`<span><i style="--k:${x.c}"></i>${esc(x.l)} ${pct(x.v/T)}</span>`).join('');$('#bigNum').textContent=['100%',pct(top4v/T),pct(nvTot/T),pct(gS)][li];$('#bigCap').textContent=['of tracked compute, end of '+Q[LAST],'held by Google, Microsoft, Meta and Amazon','is Nvidia-designed','of Google’s compute runs on its own chips'][li]}
+setStep(0);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(+e.target.dataset.s)}),{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('.step').forEach(s=>io.observe(s));
+document.querySelectorAll('section').forEach(s=>{s.classList.add('rv')});const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll('.rv').forEach(s=>io2.observe(s));
+</script><footer class="glaf-foot"><b>Global Local AI Foundation (GLAF)</b> · 501(c)(3) nonprofit organization · <a href="/">Home</a> · <a href="/observatory/compute.html">AI compute guide</a> · <a href="/observatory/">Infrastructure Observatory</a><br>Independent, non-partisan research. Figures are estimates drawn from open sources and are credited on each page.</footer></body></html>

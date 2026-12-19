@@ -14,27 +14,27 @@
 <meta name="twitter:title" content="How many AI chips are there? Depends who&#x27;s counting. · GLAF">
 <meta name="twitter:description" content="Four ledgers count the world&#x27;s AI chips: sold, placed, tracked and accessible. A field guide to where they disagree and why.">
 <meta name="twitter:image" content="https://globallocalai.org/og-image.jpg">
-<meta name="description" content="Four ledgers count the world's AI chips: sold, placed, tracked and accessible. An interactive field guide to what each one measures, where they disagree, and why.">
+<meta name="description" content="Four ledgers of the world’s AI hardware, side by side, from Epoch AI and IFP open data. Interactive charts. A draft from the Global Local AI Foundation.">
 <style>
-:root{--bg:#07090d;--panel:#0f141b;--line:rgba(255,255,255,.10);--ink:#f1f5f9;--mute:#aab8c8;--dim:#7f90a3;
---sold:#6ea8fe;--arr:#a78bfa;--inst:#4fd1c5;--acc:#f6c453;--side:#f08a5d}
+:root{--bg:#faf8f4;--panel:#ffffff;--line:rgba(17,17,17,.10);--ink:#111111;--mute:#4a4f57;--dim:#666b73;
+--sold:#3b82f6;--arr:#7c3aed;--inst:#0d9488;--acc:#d97706;--side:#ea580c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 html{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:#8fe3d8}a:hover{color:#fff}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:99}
-.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(7,9,13,.84);border-bottom:1px solid var(--line)}
+a{color:#15803d}a:hover{color:#111111}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#111111;color:#000;padding:8px 12px;z-index:99}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(250,248,244,.84);border-bottom:1px solid var(--line)}
 .top div{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px}
 .brand{font-weight:800;letter-spacing:.03em;color:var(--ink);text-decoration:none;margin-right:auto}.brand span{color:var(--dim);font-weight:500}
-.top a.s{color:var(--mute);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;transition:.2s}.top a.s:hover,.top a.s.on{color:#fff;border-color:var(--c)}
+.top a.s{color:var(--mute);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;transition:.2s}.top a.s:hover,.top a.s.on{color:#111111;border-color:var(--c)}
 main{max-width:1180px;margin:0 auto;padding:0 24px 120px}
 .hero{position:relative;padding:90px 0 40px;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:-80px -24px 0;z-index:-1;background:radial-gradient(520px 300px at 66% 12%,rgba(167,139,250,.24),transparent 70%),radial-gradient(480px 300px at 16% 34%,rgba(79,209,197,.17),transparent 70%),radial-gradient(420px 260px at 56% 88%,rgba(110,168,254,.14),transparent 70%)}
+.hero:before{content:"";position:absolute;inset:-80px -24px 0;z-index:-1;background:radial-gradient(520px 300px at 66% 12%,rgba(124,58,237,.24),transparent 70%),radial-gradient(480px 300px at 16% 34%,rgba(13,148,136,.17),transparent 70%),radial-gradient(420px 260px at 56% 88%,rgba(59,130,246,.14),transparent 70%)}
 .eyebrow{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--inst)}
 h1{font-size:clamp(42px,7.4vw,92px);line-height:.98;letter-spacing:-.035em;margin:.22em 0 .3em;font-weight:900;max-width:980px}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--sold),var(--arr) 40%,var(--inst) 70%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
-.deck{font-size:clamp(19px,2.3vw,24px);line-height:1.55;color:#dbe5ef;max-width:820px;margin:0}
-.ticker{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:44px 0 12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.025)}
-.ticker a{display:block;padding:18px 20px;text-decoration:none;color:inherit;border-right:1px solid var(--line);border-top:3px solid var(--c);transition:.25s}.ticker a:last-child{border-right:0}.ticker a:hover{background:rgba(255,255,255,.06)}
+h1 em{font-style:normal}
+.deck{font-size:clamp(19px,2.3vw,24px);line-height:1.55;color:#262b33;max-width:820px;margin:0}
+.ticker{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:44px 0 12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(17,17,17,.025)}
+.ticker a{display:block;padding:18px 20px;text-decoration:none;color:inherit;border-right:1px solid var(--line);border-top:3px solid var(--c);transition:.25s}.ticker a:last-child{border-right:0}.ticker a:hover{background:rgba(17,17,17,.06)}
 .ticker b{display:block;font:800 clamp(30px,4vw,46px)/1 ui-monospace,Menlo,monospace;color:var(--c);letter-spacing:-.03em}.ticker span{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:var(--mute)}
 .stamp{font:12px ui-monospace,Menlo,monospace;color:var(--dim)}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
@@ -43,38 +43,38 @@ section{padding-top:96px;scroll-margin-top:60px}
 .kick{display:flex;align-items:center;gap:12px;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}.kick i{display:inline-block;width:34px;height:4px;border-radius:4px;background:var(--c)}
 h2{font-size:clamp(30px,4.4vw,52px);line-height:1.04;letter-spacing:-.025em;margin:.25em 0 .35em;font-weight:850;max-width:900px}
 h2 em{font-style:normal;color:var(--c)}
-.lede{font-size:clamp(18px,2vw,21px);color:#dbe5ef;max-width:800px;margin:0 0 8px}
-p{color:#cdd8e3}.fine{font-size:13.5px;color:var(--dim);line-height:1.55}
-.hint{display:inline-flex;gap:8px;align-items:center;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 0 10px}.hint:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--inst);box-shadow:0 0 0 0 rgba(79,209,197,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(79,209,197,0)}100%{box-shadow:0 0 0 0 rgba(79,209,197,0)}}
+.lede{font-size:clamp(18px,2vw,21px);color:#262b33;max-width:800px;margin:0 0 8px}
+p{color:#363b44}.fine{font-size:13.5px;color:var(--dim);line-height:1.55}
+.hint{display:inline-flex;gap:8px;align-items:center;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 0 10px}.hint:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--inst);box-shadow:0 0 0 0 rgba(13,148,136,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(13,148,136,0)}100%{box-shadow:0 0 0 0 rgba(13,148,136,0)}}
 @media(prefers-reduced-motion:reduce){.hint:before{animation:none}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
 .stagetabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 6px}
-.stagetabs button{all:unset;cursor:pointer;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;background:rgba(255,255,255,.03);transition:.2s;text-align:left}
-.stagetabs button:hover,.stagetabs button[aria-pressed=true]{background:rgba(255,255,255,.08);transform:translateY(-2px);border-color:var(--c)}
-.stagetabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.stagetabs button{all:unset;cursor:pointer;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;background:rgba(17,17,17,.03);transition:.2s;text-align:left}
+.stagetabs button:hover,.stagetabs button[aria-pressed=true]{background:rgba(17,17,17,.08);transform:translateY(-2px);border-color:var(--c)}
+.stagetabs button:focus-visible{outline:2px solid #111111;outline-offset:2px}
 .stagetabs small{display:block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}.stagetabs strong{font-size:18px}
 #pipe{width:100%;height:auto;display:block;margin-top:6px}
 #pipe .band{cursor:pointer;transition:opacity .25s,filter .25s;outline:none}#pipe.sel .band{opacity:.35}#pipe.sel .band.on{opacity:1;filter:drop-shadow(0 0 14px var(--c))}
 #pipe text{font-family:ui-monospace,Menlo,monospace;pointer-events:none}
 .detail{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;margin-top:14px;border-left:5px solid var(--c);transition:border-color .3s}
 .detail h3{margin:0 0 6px;font-size:26px;letter-spacing:-.01em;color:var(--c)}.detail p{margin:0 0 10px}
-.detail dl{margin:0;display:grid;gap:10px}.detail dt{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.detail dd{margin:2px 0 0;color:#dbe5ef;font-size:15.5px;line-height:1.55}
+.detail dl{margin:0;display:grid;gap:10px}.detail dt{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.detail dd{margin:2px 0 0;color:#262b33;font-size:15.5px;line-height:1.55}
 .big{font:900 clamp(40px,6vw,64px)/1 ui-monospace,Menlo,monospace;color:var(--c);letter-spacing:-.04em}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:rgba(255,255,255,.04);gap:2px;margin:6px 0}
-.seg button{all:unset;cursor:pointer;padding:7px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);transition:.2s}.seg button[aria-pressed=true]{background:#fff;color:#07090d}.seg button:focus-visible{outline:2px solid var(--inst)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:rgba(17,17,17,.04);gap:2px;margin:6px 0}
+.seg button{all:unset;cursor:pointer;padding:7px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);transition:.2s}.seg button[aria-pressed=true]{background:#111111;color:#faf8f4}.seg button:focus-visible{outline:2px solid var(--inst)}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.legend button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--mute);transition:.2s}.legend button:hover{color:#fff;border-color:#fff4}.legend button[aria-pressed=true]{color:#fff;background:rgba(255,255,255,.1);border-color:#fff6}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}.legend button:focus-visible{outline:2px solid var(--inst)}
-.chart svg{width:100%;height:auto;display:block}.chart .ov{fill:transparent}.chart .ov:hover,.chart .ov:focus{fill:rgba(255,255,255,.07);outline:none}
-.axis{font:11px ui-monospace,Menlo,monospace;fill:#8fa0b2}
-.rows{margin:14px 0}.row{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;padding:3px 0;border-radius:8px;transition:background .15s}.row:hover,.row:focus{background:rgba(255,255,255,.06);outline:none}
-.row .nm{font-size:14.5px;color:#e4ecf4;padding-left:8px}
+.legend button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--mute);transition:.2s}.legend button:hover{color:#111111;border-color:#fff4}.legend button[aria-pressed=true]{color:#111111;background:rgba(17,17,17,.1);border-color:#fff6}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}.legend button:focus-visible{outline:2px solid var(--inst)}
+.chart svg{width:100%;height:auto;display:block}.chart .ov{fill:transparent}.chart .ov:hover,.chart .ov:focus{fill:rgba(17,17,17,.07);outline:none}
+.axis{font:11px ui-monospace,Menlo,monospace;fill:#666b73}
+.rows{margin:14px 0}.row{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;padding:3px 0;border-radius:8px;transition:background .15s}.row:hover,.row:focus{background:rgba(17,17,17,.06);outline:none}
+.row .nm{font-size:14.5px;color:#1f2430;padding-left:8px}
 .trk{position:relative;height:34px}
-.trk .g{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.09)}
+.trk .g{position:absolute;top:0;bottom:0;width:1px;background:rgba(17,17,17,.09)}
 .trk .rng{position:absolute;top:14px;height:6px;border-radius:6px;background:var(--rc,var(--arr));opacity:.38}
-.trk .ln{position:absolute;top:16px;height:2px;background:rgba(255,255,255,.28)}
-.trk .d{position:absolute;top:9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--arr);box-shadow:0 0 0 3px rgba(167,139,250,.25);transition:transform .2s}
-.trk .t{position:absolute;top:9px;width:16px;height:16px;margin-left:-8px;transform:rotate(45deg) scale(.85);background:var(--inst);border-radius:3px;box-shadow:0 0 0 3px rgba(79,209,197,.25);transition:transform .2s}
+.trk .ln{position:absolute;top:16px;height:2px;background:rgba(17,17,17,.28)}
+.trk .d{position:absolute;top:9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--arr);box-shadow:0 0 0 3px rgba(124,58,237,.25);transition:transform .2s}
+.trk .t{position:absolute;top:9px;width:16px;height:16px;margin-left:-8px;transform:rotate(45deg) scale(.85);background:var(--inst);border-radius:3px;box-shadow:0 0 0 3px rgba(13,148,136,.25);transition:transform .2s}
 .row:hover .d{transform:scale(1.35)}.row:hover .t{transform:rotate(45deg) scale(1.1)}
 .trk .none{position:absolute;left:8px;top:6px;font-size:12.5px;color:var(--dim);font-style:italic}
 .axrow{display:grid;grid-template-columns:170px 1fr;gap:14px}.ax{position:relative;height:22px}.ax span{position:absolute;transform:translateX(-50%);font:11px ui-monospace,Menlo,monospace;color:var(--dim)}
@@ -82,32 +82,58 @@ p{color:#cdd8e3}.fine{font-size:13.5px;color:var(--dim);line-height:1.55}
 .key .kd{width:12px;height:12px;border-radius:50%;background:var(--arr)}.key .kt{width:11px;height:11px;border-radius:2px;background:var(--inst);transform:rotate(45deg)}.key .kr{width:22px;height:6px;border-radius:6px;background:var(--arr);opacity:.4;vertical-align:1px}
 .wf{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:380px}.wf i{aspect-ratio:1;border-radius:4px;transition:opacity .2s,transform .2s;cursor:pointer}.wf i:hover{transform:scale(1.12)}
 .split{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:34px;align-items:center;margin-top:20px}
-.stack{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}.stack i{display:flex;align-items:center;justify-content:center;font:700 12px ui-monospace,Menlo,monospace;color:#07090d;cursor:pointer;transition:filter .2s;overflow:hidden;white-space:nowrap}.stack i:hover{filter:brightness(1.25)}
+.stack{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}.stack i{display:flex;align-items:center;justify-content:center;font:700 12px ui-monospace,Menlo,monospace;color:#faf8f4;cursor:pointer;transition:filter .2s;overflow:hidden;white-space:nowrap}.stack i:hover{filter:brightness(1.25)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
-.fact{border:1px solid var(--line);border-radius:16px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));transition:transform .25s,border-color .25s}.fact:hover{transform:translateY(-4px);border-color:var(--c)}
-.fact span{display:block;margin-top:8px;font-size:14.5px;line-height:1.55;color:#cdd8e3}
-details{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:10px 0;transition:border-color .2s}details[open],details:hover{border-color:rgba(255,255,255,.28)}
+.fact{border:1px solid var(--line);border-radius:16px;padding:18px;background:linear-gradient(180deg,rgba(17,17,17,.05),rgba(17,17,17,.015));transition:transform .25s,border-color .25s}.fact:hover{transform:translateY(-4px);border-color:var(--c)}
+.fact span{display:block;margin-top:8px;font-size:14.5px;line-height:1.55;color:#363b44}
+details{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:10px 0;transition:border-color .2s}details[open],details:hover{border-color:rgba(17,17,17,.28)}
 summary{cursor:pointer;padding:15px 18px;font-weight:650;font-size:17px;list-style:none;display:flex;gap:12px;align-items:center}summary::-webkit-details-marker{display:none}summary:before{content:"+";font:700 20px ui-monospace,monospace;color:var(--inst);width:20px}details[open] summary:before{content:"–"}
-details .in{padding:0 18px 16px 50px;color:#cdd8e3;font-size:15.5px}
+details .in{padding:0 18px 16px 50px;color:#363b44;font-size:15.5px}
 details.tb summary{font-size:14px;font-weight:600;color:var(--mute);padding:10px 14px}details.tb .in{padding:0 14px 14px;overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);color:#cdd8e3}th{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
-.ver{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.ver li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.025);font-size:14px;line-height:1.5;transition:transform .25s,border-color .25s}.ver li:hover{transform:translateY(-4px);border-color:var(--inst)}.ver a{font-weight:700;font-size:15px}
-.feature{border:1px solid rgba(79,209,197,.5);background:linear-gradient(135deg,rgba(79,209,197,.13),rgba(167,139,250,.08));border-radius:18px;padding:22px 24px;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);color:#363b44}th{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.ver{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.ver li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(17,17,17,.025);font-size:14px;line-height:1.5;transition:transform .25s,border-color .25s}.ver li:hover{transform:translateY(-4px);border-color:var(--inst)}.ver a{font-weight:700;font-size:15px}
+.feature{border:1px solid rgba(13,148,136,.5);background:linear-gradient(135deg,rgba(13,148,136,.13),rgba(124,58,237,.08));border-radius:18px;padding:22px 24px;margin:20px 0}
 .cite{font-size:13.5px;color:var(--mute)}
 footer{margin-top:90px;padding-top:26px;border-top:1px solid var(--line);font-size:13.5px;color:var(--dim)}
-#tip{position:fixed;z-index:50;pointer-events:none;max-width:310px;background:#fff;color:#0a0c10;border-radius:12px;padding:11px 14px;font-size:13.5px;line-height:1.45;box-shadow:0 14px 40px rgba(0,0,0,.55);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;left:0;top:0}#tip.on{opacity:1;transform:none}#tip b{display:block;font-size:14.5px;margin-bottom:2px}#tip .tk{display:flex;justify-content:space-between;gap:16px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}#tip .tk i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}#tip small{display:block;color:#4a5a6a;margin-top:4px}
+#tip{position:fixed;z-index:50;pointer-events:none;max-width:310px;background:#111111;color:#0a0c10;border-radius:12px;padding:11px 14px;font-size:13.5px;line-height:1.45;box-shadow:0 14px 40px rgba(0,0,0,.14);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;left:0;top:0}#tip.on{opacity:1;transform:none}#tip b{display:block;font-size:14.5px;margin-bottom:2px}#tip .tk{display:flex;justify-content:space-between;gap:16px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}#tip .tk i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}#tip small{display:block;color:#4a5a6a;margin-top:4px}
 @media(max-width:900px){.ticker{grid-template-columns:1fr 1fr}.ticker a:nth-child(2){border-right:0}.ticker a{border-bottom:1px solid var(--line)}.stagetabs{grid-template-columns:1fr 1fr}.detail,.split,.cards,.ver{grid-template-columns:minmax(0,1fr)}.row,.axrow{grid-template-columns:104px 1fr;gap:8px}.row .nm{font-size:13px;padding-left:2px}section{padding-top:70px}details .in{padding-left:18px}}
 @media(max-width:480px){.hero{padding-top:56px}.stagetabs strong{font-size:15px}.ticker b{font-size:28px}}
+</style><style id="glaf-academic">
+/* GLAF academic theme: matches the main site (warm off-white, Inter, green accent) */
+body{font-family:Inter,-apple-system,"Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.65}
+main{max-width:1100px}
+h1{font-size:clamp(30px,4.4vw,52px)!important;line-height:1.12!important;letter-spacing:-.02em!important;font-weight:700!important;max-width:900px}
+h1 em{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#15803d!important;font-style:normal}
+h2{font-size:clamp(24px,3vw,34px)!important;line-height:1.2!important;letter-spacing:-.012em!important;font-weight:650!important}
+h2 em{color:#15803d!important;font-style:normal}
+h3{font-weight:650}
+.hero{padding-top:52px!important;padding-bottom:20px!important}.hero:before{display:none!important}
+.eyebrow,.kick{font-family:Inter,system-ui,sans-serif!important;letter-spacing:.09em!important;font-weight:600!important;color:#15803d!important;font-size:12px!important}
+.kick i{display:none!important}
+.deck,.lede{color:#363b44!important;font-weight:400}
+.ticker{background:#fff!important;border-radius:10px!important}
+.ticker b{font-family:Inter,system-ui,sans-serif!important;font-weight:650!important;letter-spacing:-.02em!important}
+.ticker div{border-top-width:2px!important}
+.card,.panel{background:#fff!important;border:1px solid #e3dfd3!important;border-radius:10px!important;box-shadow:none!important}
+.draftbar{background:#fdf3d0!important;color:#5b4508!important;border-bottom:1px solid #ecd98a;font-weight:500!important}
+.top{background:rgba(250,248,244,.94)!important;border-bottom:1px solid #e3dfd3!important}
+.brand{font-weight:650!important;letter-spacing:0!important}
+.seg button[aria-pressed=true]{background:#15803d!important;color:#fff!important}
+.ctl button.play{background:#15803d!important;color:#fff!important}
+#tip{background:#fff!important;border-color:#d8d3c4!important;box-shadow:0 10px 30px rgba(0,0,0,.12)!important;color:#111}
+a{color:#15803d}a:hover{color:#0f5a2c}
+.glaf-foot{max-width:1100px;margin:0 auto;padding:28px 24px 56px;border-top:1px solid #e3dfd3;font-size:13.5px;line-height:1.6;color:#4a4f57}
+.glaf-foot b{color:#111}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="draftbar" role="note" style="background:#f4c542;color:#111;font:600 13px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">Draft for review. Figures are drawn from Epoch AI and IFP and may change as sources are checked.</div>
-<nav class="top" aria-label="Sections"><div><a class="brand" href="/observatory/">GLAF <span>· AI Infrastructure Observatory</span></a>
+<div class="draftbar" role="note" style="background:#fdf3d0;color:#111;font:600 13px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">Draft for review. Figures are drawn from Epoch AI and IFP and may change as sources are checked.</div>
+<nav class="top" aria-label="Sections"><div><a class="brand" href="/">Global Local AI Foundation <span>· AI compute</span></a>
 <a class="s" style="--c:var(--sold)" href="#sold">Sold</a><a class="s" style="--c:var(--arr)" href="#placed">Placed</a><a class="s" style="--c:var(--inst)" href="#tracked">Tracked</a><a class="s" style="--c:var(--acc)" href="#china">Accessible</a><a class="s" style="--c:var(--side)" href="#diversion">Diversion</a><a class="s" style="--c:var(--mute)" href="#why">Why it doesn’t add up</a><a class="s" style="--c:var(--inst)" href="#fix">The fix</a></div></nav>
 <main id="main">
 <header class="hero">
  <div class="eyebrow">Field guide · AI compute</div>
  <h1>How many AI chips are there? <em>Depends who’s counting.</em></h1>
- <p class="deck">Chipmakers, customs agencies, data-center trackers and policy analysts each keep a ledger of the world’s AI hardware. The ledgers measure different things, stop on different dates, and refuse to reconcile. This is a field guide to all four, built from open data. Everything below is hoverable. Poke it.</p>
+ <p class="deck">Chipmakers, customs agencies, data-center trackers and policy analysts each keep a ledger of the world’s AI hardware. The ledgers measure different things, stop on different dates, and refuse to reconcile. This is a field guide to all four, built from open data. Every chart is interactive: hover or focus a mark for detail.</p>
  <div class="ticker" id="ticker"></div>
  <div class="stamp" id="stamp">Loading data…</div>
 </header>
@@ -120,7 +146,7 @@ footer{margin-top:90px;padding-top:26px;border-top:1px solid var(--line);font-si
  <div class="stagetabs" id="stagetabs"></div>
  <div class="card rv" style="padding:14px 10px"><svg id="pipe" viewBox="0 0 1000 330" role="img" aria-label="Flow from chips sold to chips placed, tracked and accessible, band height proportional to each world total"></svg></div>
  <div class="card detail rv" id="detail"></div>
- <p class="fine">Band height is proportional to each ledger’s world total in H100-equivalents (one Nvidia H100 = 1; other chips count as more or less by peak speed on paper). The unit lets different chips be added together. It is not a head count and not real-world performance. The Accessible band is modeled and not to scale. The ledgers end on different dates, and tracked capacity includes planned sites, so the bands are not nested inventories.</p>
+ <p class="fine">Band height is proportional to each ledger’s world total in H100-equivalents (one Nvidia H100 = 1; other chips count as more or less by peak speed on paper). The unit lets different chips be added together. It is not a head count and not real-world performance. The Accessible band is modeled and not to scale. The ledgers end on different dates, and tracked capacity is what runs today, so the bands are not nested inventories.</p>
 </section>
 
 <section id="sold" style="--c:var(--sold)">
@@ -149,7 +175,7 @@ footer{margin-top:90px;padding-top:26px;border-top:1px solid var(--line);font-si
  <h2 class="rv">Now find the <em>buildings.</em></h2>
  <p class="lede rv" id="trackedLede"></p>
  <div class="card rv" id="covbar"></div>
- <p class="fine">Tracked capacity is what Epoch AI’s public list of AI data centers can see, including some sites still under construction. It prioritizes big sites and applies a lower threshold outside the US. A country’s tracked figure is what public sources can see, not what exists. Each country’s tracked figure also appears beside its placed figure in the section above.</p>
+ <p class="fine">Tracked capacity is what Epoch AI’s list of AI data centers shows as running today. Sites still under construction are on the list but add nothing until they come online. It prioritizes big sites and applies a lower threshold outside the US. A country’s tracked figure is what public sources can see, not what exists. Each country’s tracked figure also appears beside its placed figure in the section above.</p>
 </section>
 
 <section id="china" style="--c:var(--acc)">
@@ -172,7 +198,7 @@ footer{margin-top:90px;padding-top:26px;border-top:1px solid var(--line);font-si
 
 <section id="why" style="--c:var(--mute)">
  <div class="kick rv"><i></i>Fine print</div>
- <h2 class="rv">Why the ledgers <em style="color:#fff">don’t add up.</em></h2>
+ <h2 class="rv">Why the ledgers <em style="color:#111111">don’t add up.</em></h2>
  <p class="lede rv">None of these gaps is a scandal. Each is a reasonable consequence of counting at a different moment, with a different method. Open any of them.</p>
  <div id="disagree" class="rv"></div>
  <h3 style="margin:30px 0 8px;font-size:20px">What no ledger shows</h3>
@@ -200,9 +226,9 @@ footer{margin-top:90px;padding-top:26px;border-top:1px solid var(--line);font-si
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?1:2).replace(/\.?0+$/,'')+'M':n>=1e3?Math.round(n/1e3)+'K':String(Math.round(n));
 const pct=x=>x>0&&x<0.005?'<1%':Math.round(x*100)+'%';
-const C={sold:'#6ea8fe',arr:'#a78bfa',inst:'#4fd1c5',acc:'#f6c453',side:'#f08a5d'};
-const DC={'Nvidia':'#5b9dff','Google':'#ec6fa0','AMD':'#b5c4d6','Amazon':'#8fd18a','Huawei':'#ff6b6b','Cambricon':'#c9a0ff'};
-const CC={'United States':'#e8eef6','China':'#ff6b6b','European Union':'#8fd18a','Malaysia':'#f6c453','India':'#ec6fa0','Japan':'#5b9dff'};
+const C={sold:'#3b82f6',arr:'#7c3aed',inst:'#0d9488',acc:'#d97706',side:'#ea580c'};
+const DC={'Nvidia':'#2563eb','Google':'#db2777','AMD':'#b5c4d6','Amazon':'#16a34a','Huawei':'#dc2626','Cambricon':'#c9a0ff'};
+const CC={'United States':'#e8eef6','China':'#dc2626','European Union':'#16a34a','Malaysia':'#d97706','India':'#db2777','Japan':'#2563eb'};
 const RED=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tip=$('tip');
 function moveTip(e,el){const r=tip.getBoundingClientRect();let x,y;const pointer=e&&e.clientX!=null&&e.type!=='focusin';if(pointer){x=e.clientX+16;y=e.clientY+16}else{const b=el.getBoundingClientRect();x=b.left+b.width/2;y=b.bottom+8}
@@ -224,7 +250,7 @@ fetch(new URL('chip-data.json',location.href)).then(r=>r.json()).then(D=>{
  const S=D.sold,A=D.arrived,Tk=D.tracked,P=D.published;
  const us=A.countries.find(c=>c.country==='United States'),cn=A.countries.find(c=>c.country==='China');
  $('stamp').textContent='Data read from Epoch AI on '+D.fetchedAt.slice(0,10)+'  ·  sales to '+S.through+'  ·  placement to '+A.through;
- const tk=[[S.totalH100e,'sold worldwide, H100-equivalents','#sold',C.sold],[A.totalH100e,'placed in a country by Epoch’s model','#placed',C.arr],[Tk.totalH100e,'at tracked data centers, incl. planned','#tracked',C.inst]];
+ const tk=[[S.totalH100e,'sold worldwide, H100-equivalents','#sold',C.sold],[A.totalH100e,'placed in a country by Epoch’s model','#placed',C.arr],[Tk.totalH100e,'running today at tracked data centers','#tracked',C.inst]];
  $('ticker').innerHTML=tk.map(([v,l,h,c])=>`<a href="${h}" style="--c:${c}"><b data-v="${v}">0</b><span>${l}</span></a>`).join('')+`<a href="#china" style="--c:${C.acc}"><b>?</b><span>actually usable. A model, not a count. Keep scrolling.</span></a>`;
  const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('b[data-v]').forEach(b=>countUp(b,+b.dataset.v));co.disconnect()}}),{threshold:.3});co.observe($('ticker'));
  const stages=[
@@ -232,8 +258,8 @@ fetch(new URL('chip-data.json',location.href)).then(r=>r.json()).then(D=>{
    what:'Chips sold by Nvidia, Google, AMD, Amazon, Huawei and Cambricon.',who:'Epoch AI, from company reports plus analyst and media estimates.',blind:'Says nothing about where a chip went, whether anyone plugged it in, or whether it has since been retired.'},
   {c:C.arr,name:'Placed',v:A.totalH100e,big:f(A.totalH100e),sub:'H100-equivalents · to '+A.through,
    what:'Where Epoch’s model puts chips by country, using national customs records plus domestic production (the Huawei and Cambricon chips made in China never cross a border).',who:'Epoch AI’s chip-imports dataset.',blind:'A modeled allocation, not a shipping manifest. Ranges are wide, and a chip being in a country doesn’t mean it’s running.'},
-  {c:C.inst,name:'Tracked',v:Tk.totalH100e,big:f(Tk.totalH100e),sub:'H100-equivalents · '+Tk.sites+' named sites, incl. planned',
-   what:'AI capacity at data centers that public trackers can name, including some that aren’t finished.',who:'Epoch AI’s data-center list.',blind:'Epoch estimates the list covers roughly '+pct(P.epochCoverage.share)+' of world AI compute (90% range '+pct(P.epochCoverage.low)+' to '+pct(P.epochCoverage.high)+'). The rest is dark.'},
+  {c:C.inst,name:'Tracked',v:Tk.totalH100e,big:f(Tk.totalH100e),sub:'H100-equivalents · '+Tk.sites+' named sites',
+   what:'AI capacity already running at the 101 data centers on Epoch AI’s list, which Epoch builds from permits, satellite images and company statements.',who:'Epoch AI’s data-center list.',blind:'Epoch estimates the list covers roughly '+pct(P.epochCoverage.share)+' of world AI compute (90% range '+pct(P.epochCoverage.low)+' to '+pct(P.epochCoverage.high)+'). The rest is dark.'},
   {c:C.acc,name:'Accessible',v:null,big:'modeled',sub:'China: about '+f(P.ifpChina.totalEnd2026H100e)+' by end of 2026 (IFP)',
    what:'Compute a country’s companies can actually use, including chips rented from data centers abroad.',who:'Institute for Progress’s model (China only).',blind:'A model, not a count. Rented capacity is hard to see because providers rarely name customers.'}];
  $('stagetabs').innerHTML=stages.map((s,i)=>`<button style="--c:${s.c}" data-i="${i}" aria-pressed="false"><small>Ledger 0${i+1}</small><strong>${s.name}</strong></button>`).join('');
@@ -241,10 +267,10 @@ fetch(new URL('chip-data.json',location.href)).then(r=>r.json()).then(D=>{
  const hs=stages.map(s=>s.v?s.v/S.totalH100e*SH:110);
  for(let i=0;i<3;i++){const x1=cx[i]+bw,x2=cx[i+1],t1=mid-hs[i]/2,b1=mid+hs[i]/2,t2=mid-hs[i+1]/2,b2=mid+hs[i+1]/2,m=(x1+x2)/2;
   svg+=`<path d="M${x1},${t1} C${m},${t1} ${m},${t2} ${x2},${t2} L${x2},${b2} C${m},${b2} ${m},${b1} ${x1},${b1} Z" fill="url(#g${i})" opacity=".55"/>`;
-  if(!RED)for(let k=0;k<5;k++){const y=mid+(k-2)*Math.min(hs[i],hs[i+1])/6;svg+=`<circle r="3.2" fill="#fff" opacity=".85"><animateMotion dur="3.2s" begin="${(k*0.64+i*0.3).toFixed(2)}s" repeatCount="indefinite" path="M${x1},${y} L${x2},${y}"/></circle>`}}
+  if(!RED)for(let k=0;k<5;k++){const y=mid+(k-2)*Math.min(hs[i],hs[i+1])/6;svg+=`<circle r="3.2" fill="#111111" opacity=".85"><animateMotion dur="3.2s" begin="${(k*0.64+i*0.3).toFixed(2)}s" repeatCount="indefinite" path="M${x1},${y} L${x2},${y}"/></circle>`}}
  stages.forEach((s,i)=>{const h=hs[i],y=mid-h/2;
-  svg+=`<g class="band" data-i="${i}" style="--c:${s.c}" tabindex="0" role="button" aria-label="${s.name}: ${s.big}"><rect x="${cx[i]}" y="${y}" width="${bw}" height="${h}" rx="14" fill="${s.v?s.c:'rgba(246,196,83,.10)'}" ${s.v?'':`stroke="${s.c}" stroke-width="3" stroke-dasharray="9 7"`}/>
-  <text x="${cx[i]+bw/2}" y="${mid+10}" text-anchor="middle" font-size="${s.v?30:26}" font-weight="800" fill="${s.v?'#07090d':s.c}">${s.big}</text>
+  svg+=`<g class="band" data-i="${i}" style="--c:${s.c}" tabindex="0" role="button" aria-label="${s.name}: ${s.big}"><rect x="${cx[i]}" y="${y}" width="${bw}" height="${h}" rx="14" fill="${s.v?s.c:'rgba(217,119,6,.10)'}" ${s.v?'':`stroke="${s.c}" stroke-width="3" stroke-dasharray="9 7"`}/>
+  <text x="${cx[i]+bw/2}" y="${mid+10}" text-anchor="middle" font-size="${s.v?30:26}" font-weight="800" fill="${s.v?'#faf8f4':s.c}">${s.big}</text>
   <text x="${cx[i]+bw/2}" y="${mid+SH/2+34}" text-anchor="middle" font-size="20" font-weight="700" fill="${s.c}">${s.name}</text></g>`});
  $('pipe').innerHTML=svg;
  let cur=-1;function sel(i){if(i===cur)return;cur=i;const s=stages[i];$('pipe').classList.add('sel');$('pipe').querySelectorAll('.band').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));document.querySelectorAll('#stagetabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
@@ -256,7 +282,7 @@ fetch(new URL('chip-data.json',location.href)).then(r=>r.json()).then(D=>{
  (function(){const des=S.byDesigner,tot=S.totalH100e;let q=des.map(d=>({d:d.name,n:Math.floor(d.h100e/tot*100),r:(d.h100e/tot*100)%1}));let left=100-q.reduce((a,x)=>a+x.n,0);[...q].sort((a,b)=>b.r-a.r).slice(0,left).forEach(x=>x.n++);
   $('waffle').innerHTML=q.flatMap(x=>{const dd=des.find(d=>d.name===x.d);return Array.from({length:x.n},()=>`<i data-d="${x.d}" style="background:${DC[x.d]||'#9aa8b8'}"${ta(T(x.d,[['Compute sold',f(dd.h100e)+' H100e'],['Share',pct(dd.h100e/tot)]],'Cumulative to '+S.through))}></i>`)}).join('');
   const w=$('waffle');w.addEventListener('mouseover',e=>{const d=e.target.dataset&&e.target.dataset.d;if(!d)return;w.querySelectorAll('i').forEach(i=>i.style.opacity=i.dataset.d===d?1:.18)});w.addEventListener('mouseleave',()=>w.querySelectorAll('i').forEach(i=>i.style.opacity=1));})();
- (function(){const nv=S.nvidiaByType,tot=nv.reduce((a,t)=>a+t.h100e,0),sh=['#2f6fe0','#4585f0','#5b9dff','#7cb2ff','#9ec8ff','#b9d8ff','#cfe5ff','#e2f0ff'];
+ (function(){const nv=S.nvidiaByType,tot=nv.reduce((a,t)=>a+t.h100e,0),sh=['#2f6fe0','#4585f0','#2563eb','#7cb2ff','#9ec8ff','#b9d8ff','#cfe5ff','#e2f0ff'];
   $('nvstack').innerHTML=nv.map((t,i)=>`<i style="flex:${t.h100e};background:${sh[i%sh.length]}"${ta(T('Nvidia '+t.type,[['Units sold',f(t.units)],['H100-equivalents',f(t.h100e)],['One chip counts as',t.perChip?'≈ '+t.perChip.toFixed(t.perChip<1?2:1)+' H100':'n/a'],['Share of Nvidia compute',pct(t.h100e/tot)]]))}>${t.h100e/tot>.07?esc(t.type):''}</i>`).join('');
   $('nvnote').textContent='China-market chips (H20, H800, A800) are a lot of boxes and not much compute. A single B300 counts as about 2.5 H100s; an H20 counts as about 0.15.';})();
  const QD=['Nvidia','Google','AMD','Amazon','Huawei','Cambricon'];let mode='sold',act=new Set();
@@ -280,10 +306,10 @@ fetch(new URL('chip-data.json',location.href)).then(r=>r.json()).then(D=>{
  $('tseg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;act=new Set();$('tseg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));draw();
  const trk=Tk.byCountry,eu=['France','Finland','Portugal','Sweden'].reduce((a,c)=>({h:a.h+(trk[c]?.h100e||0),s:a.s+(trk[c]?.sites||0)}),{h:0,s:0});
  const arr=Object.fromEntries(A.countries.map(c=>[c.country,c]));
- const NOTE={'United States':'Biggest on both ledgers, and the best-covered by trackers.','China':'Tracked sites are mostly Huawei Ascend. The tracked total is far below Epoch’s modeled allocation, which may reflect coverage and timing.','European Union':'Tracked: France, Finland and Portugal. Sweden’s site has no capacity figure.','Malaysia':'Tracked exceeds placed: the list includes planned capacity that may not have been delivered yet.','India':'Chips placed, no tracked site in Epoch’s list.','Japan':'Chips placed, no tracked site in Epoch’s list.','Australia':'Most of the modeled allocation sits outside tracked sites.','United Kingdom':'One tracked site, a Google TPU data center.','United Arab Emirates':'Tracked far exceeds placed: one large build, with deliveries still to come.','Singapore':'No site listed in this snapshot; modeled allocation is small.','Russia':'No recorded placement. “Not recorded” is not proof of none.'};
+ const NOTE={'United States':'Biggest on both ledgers, and the best-covered by trackers.','China':'Tracked sites are mostly Huawei Ascend. The tracked total is far below Epoch’s modeled allocation, which may reflect coverage and timing.','European Union':'Tracked: France, Finland and Portugal. Sweden’s site has no capacity figure.','Malaysia':'Tracked exceeds placed: the data-center list shows more running capacity here than the import model allocates. The two are built differently, and the data does not explain the gap.','India':'Chips placed, no tracked site in Epoch’s list.','Japan':'Chips placed, no tracked site in Epoch’s list.','Australia':'Most of the modeled allocation sits outside tracked sites.','United Kingdom':'One tracked site, a Google TPU data center.','United Arab Emirates':'Tracked far exceeds placed: one large build, with deliveries still to come.','Singapore':'No site listed in this snapshot; modeled allocation is small.','Russia':'No recorded placement. “Not recorded” is not proof of none.'};
  const list=['United States','China','European Union','Malaysia','India','Japan','Australia','United Kingdom','Indonesia','Norway','Iceland','United Arab Emirates','Singapore','Russia'];
  const MIN=2e4,MAX=3e7,pos=v=>Math.max(0,Math.min(100,(Math.log10(Math.max(v,MIN))-Math.log10(MIN))/(Math.log10(MAX)-Math.log10(MIN))*100)),grid=[1e5,1e6,1e7];
- $('placedLede').innerHTML=`The United States holds ${pct(us.h100e/A.totalH100e)} of the ${f(A.totalH100e)} H100-equivalents Epoch places in countries. Two maps are drawn from Epoch’s data. One estimates where chips ended up. The other lists the data centers that public trackers have identified. Where the two disagree, the picture is incomplete in one of them, and the <b style="color:#fff">gaps</b> are the interesting part.`;
+ $('placedLede').innerHTML=`The United States holds ${pct(us.h100e/A.totalH100e)} of the ${f(A.totalH100e)} H100-equivalents Epoch places in countries. Two maps are drawn from Epoch’s data. One estimates where chips ended up. The other lists the data centers that public trackers have identified. Where the two disagree, the picture is incomplete in one of them, and the <b style="color:#111111">gaps</b> are the interesting part.`;
  const rowsH=list.map(c=>{const a=arr[c]||{h100e:0,lo:0,hi:0},t=c==='European Union'?{h100e:eu.h,sites:eu.s}:trk[c],th=t&&t.h100e>0?t.h100e:0,ah=a.h100e;
   const tp=T(c,[['Placed',ah?f(ah):'not recorded',C.arr],['90% range',ah?f(a.lo)+' to '+f(a.hi):'n/a'],['Tracked',th?f(th)+' · '+t.sites+(t.sites==1?' site':' sites'):'none listed',C.inst]],NOTE[c]||'');
   let tr=grid.map(v=>`<span class="g" style="left:${pos(v)}%"></span>`).join('');
@@ -296,34 +322,34 @@ fetch(new URL('chip-data.json',location.href)).then(r=>r.json()).then(D=>{
   [C.inst,'Malaysia + UAE','More tracked than placed',`Malaysia: ${f(trk['Malaysia'].h100e)} tracked vs ${f(arr['Malaysia'].h100e)} placed. UAE: ${f(trk['United Arab Emirates'].h100e)} vs ${f(arr['United Arab Emirates'].h100e)}. The tracker lists sites that are still being built, so capacity runs ahead of deliveries.`],
   [C.arr,'India + Japan','Placed, but no tracked site',`Epoch’s model puts ${f(arr['India'].h100e)} H100e in India and ${f(arr['Japan'].h100e)} in Japan. Neither has a site on the tracker’s list. The chips exist somewhere. The map just can’t point to it.`],
   [C.acc,'Russia','Absent from both','No placement recorded and no tracked site. That is what the data says. It is not proof of nothing.']
- ].map(([c,k,h,t])=>`<div class="fact rv" style="--c:${c}"><div class="eyebrow" style="color:${c}">${k}</div><div style="font-size:20px;font-weight:800;margin:6px 0 2px;color:#fff">${h}</div><span>${t}</span></div>`).join('');
- $('trackedLede').innerHTML=`Epoch AI keeps a public list of AI data centers: ${Tk.sites} named sites, ${f(Tk.totalH100e)} H100-equivalents of capacity, some of it still under construction. That is a lot of concrete. By Epoch’s own estimate it is still only about <b style="color:#fff">${pct(P.epochCoverage.share)}</b> of the world’s AI compute (90% range ${pct(P.epochCoverage.low)} to ${pct(P.epochCoverage.high)}). It’s a good map with a lot of blank space on it.`;
+ ].map(([c,k,h,t])=>`<div class="fact rv" style="--c:${c}"><div class="eyebrow" style="color:${c}">${k}</div><div style="font-size:20px;font-weight:800;margin:6px 0 2px;color:#111111">${h}</div><span>${t}</span></div>`).join('');
+ $('trackedLede').innerHTML=`Epoch AI keeps a public list of AI data centers: ${Tk.sites} named sites, with ${f(Tk.totalH100e)} H100-equivalents of capacity running today. By Epoch’s own estimate it is still only about <b style="color:#111111">${pct(P.epochCoverage.share)}</b> of the world’s AI compute (90% range ${pct(P.epochCoverage.low)} to ${pct(P.epochCoverage.high)}). It’s a good map with a lot of blank space on it.`;
  (function(){const tl=Object.entries(trk).filter(([,v])=>v.h100e>0).sort((a,b)=>b[1].h100e-a[1].h100e).slice(0,8),mx=tl[0][1].h100e;
-  $('covbar').innerHTML=`<h3 style="margin:0 0 4px;font-size:19px">Where the tracked capacity is</h3><p class="fine" style="margin:0 0 12px">H100-equivalents at named data centers, including planned. Hover a bar.</p>`+tl.map(([c,v])=>`<div class="row"${ta(T(c,[['Tracked capacity',f(v.h100e),C.inst],['Sites',v.sites],['Share of tracked total',pct(v.h100e/Tk.totalH100e)]],'Public sources can see this much, which isn’t the same as what exists.'))}><div class="nm">${c}</div><div class="trk"><span style="position:absolute;left:0;top:9px;height:16px;border-radius:8px;background:${C.inst};opacity:.9;width:${v.h100e/mx*88}%"></span><span style="position:absolute;left:calc(${v.h100e/mx*88}% + 10px);top:5px;font:600 13px ui-monospace,monospace;color:#fff">${f(v.h100e)}</span></div></div>`).join('');})();
+  $('covbar').innerHTML=`<h3 style="margin:0 0 4px;font-size:19px">Where the tracked capacity is</h3><p class="fine" style="margin:0 0 12px">H100-equivalents running at listed data centers. Hover a bar.</p>`+tl.map(([c,v])=>`<div class="row"${ta(T(c,[['Tracked capacity',f(v.h100e),C.inst],['Sites',v.sites],['Share of tracked total',pct(v.h100e/Tk.totalH100e)]],'Public sources can see this much, which isn’t the same as what exists.'))}><div class="nm">${c}</div><div class="trk"><span style="position:absolute;left:0;top:9px;height:16px;border-radius:8px;background:${C.inst};opacity:.9;width:${v.h100e/mx*88}%"></span><span style="position:absolute;left:calc(${v.h100e/mx*88}% + 10px);top:5px;font:600 13px ui-monospace,monospace;color:#111111">${f(v.h100e)}</span></div></div>`).join('');})();
  const ct=trk['China'],items=[
-  {n:'Tracked data centers',v:ct.h100e,c:C.inst,tip:T('Tracked data centers',[['H100-equivalents',f(ct.h100e),C.inst],['Sites',ct.sites]],'A partial inventory, including planned capacity. Only seven Chinese sites make Epoch’s list.')},
+  {n:'Tracked data centers',v:ct.h100e,c:C.inst,tip:T('Tracked data centers',[['H100-equivalents',f(ct.h100e),C.inst],['Sites',ct.sites]],'A partial inventory of running capacity. Only seven Chinese sites make Epoch’s list.')},
   {n:'Chinese-designed chips sold',v:S.chinaDesignedH100e,c:C.sold,tip:T('Chinese-designed chips sold',[['H100-equivalents',f(S.chinaDesignedH100e),C.sold]],'Huawei and Cambricon, cumulative to '+S.through+'. These overlap with the modeled allocation below.')},
   {n:'Modeled allocation (Epoch)',v:cn.h100e,lo:cn.lo,hi:cn.hi,c:C.arr,tip:T('Modeled allocation to China',[['H100-equivalents',f(cn.h100e),C.arr],['90% range',f(cn.lo)+' to '+f(cn.hi)]],'From customs records plus domestic production, to '+A.through+'. Not a shipping manifest.')},
   {n:'Diverted (Epoch estimate)',v:P.smuggling.medianH100e,lo:P.smuggling.lowH100e,hi:P.smuggling.highH100e,c:C.side,tip:T('Diversion estimate',[['Median',f(P.smuggling.medianH100e),C.side],['90% range',f(P.smuggling.lowH100e)+' to '+f(P.smuggling.highH100e)]],'Through '+P.smuggling.throughYear+'. Built from public allegations plus inference. Epoch AI, '+P.smuggling.date+'.')},
   {n:'Accessible, end of 2026 (IFP)',v:P.ifpChina.totalEnd2026H100e,c:C.acc,tip:T('Accessible compute, end of 2026',[['Domestic',f(P.ifpChina.domestic)],['Legal US imports',f(P.ifpChina.legalUsImports)],['Diverted',f(P.ifpChina.smuggled)],['Rented abroad',f(P.ifpChina.remoteAccess)],['Total',f(P.ifpChina.totalEnd2026H100e),C.acc]],'Institute for Progress model, '+P.ifpChina.date+'. Its diversion input comes from Epoch.')}];
  const p2=v=>Math.max(0,Math.min(100,(Math.log10(Math.max(v,1e5))-5)/2*100));
- $('chinaviz').innerHTML=`<div class="rows">${items.map(it=>`<div class="row"${ta(it.tip)}><div class="nm">${it.n}</div><div class="trk">${[1e5,1e6,1e7].map(v=>`<span class="g" style="left:${p2(v)}%"></span>`).join('')}${it.lo?`<span class="rng" style="left:${p2(it.lo)}%;width:${p2(it.hi)-p2(it.lo)}%;--rc:${it.c};opacity:.5"></span>`:''}<span class="d" style="left:${p2(it.v)}%;background:${it.c};box-shadow:0 0 0 3px ${it.c}40"></span><span style="position:absolute;left:calc(${p2(it.v)}% + 16px);top:5px;font:700 13px ui-monospace,monospace;color:#fff">${f(it.v)}</span></div></div>`).join('')}</div><div class="axrow"><div></div><div class="ax">${[1e5,1e6,1e7].map(v=>`<span style="left:${p2(v)}%">${f(v)}</span>`).join('')}</div></div><p class="fine" style="margin:6px 0 0">Log scale, H100-equivalents. Bars show published ranges. These five figures answer five different questions and overlap, so they shouldn’t be added or read as bounds on one number.</p>`;
+ $('chinaviz').innerHTML=`<div class="rows">${items.map(it=>`<div class="row"${ta(it.tip)}><div class="nm">${it.n}</div><div class="trk">${[1e5,1e6,1e7].map(v=>`<span class="g" style="left:${p2(v)}%"></span>`).join('')}${it.lo?`<span class="rng" style="left:${p2(it.lo)}%;width:${p2(it.hi)-p2(it.lo)}%;--rc:${it.c};opacity:.5"></span>`:''}<span class="d" style="left:${p2(it.v)}%;background:${it.c};box-shadow:0 0 0 3px ${it.c}40"></span><span style="position:absolute;left:calc(${p2(it.v)}% + 16px);top:5px;font:700 13px ui-monospace,monospace;color:#111111">${f(it.v)}</span></div></div>`).join('')}</div><div class="axrow"><div></div><div class="ax">${[1e5,1e6,1e7].map(v=>`<span style="left:${p2(v)}%">${f(v)}</span>`).join('')}</div></div><p class="fine" style="margin:6px 0 0">Log scale, H100-equivalents. Bars show published ranges. These five figures answer five different questions and overlap, so they shouldn’t be added or read as bounds on one number.</p>`;
  $('chinanote').innerHTML=`Why are the figures so far apart? Epoch’s data-center list shows ${f(ct.h100e)} for China, but only ${ct.sites} Chinese sites appear on it. Epoch’s modeled allocation puts ${f(cn.h100e)} in the country, a figure that includes Huawei and Cambricon chips made at home. IFP’s model of what Chinese companies can use by the end of 2026 is ${f(P.ifpChina.totalEnd2026H100e)}: about ${f(P.ifpChina.domestic)} domestic, ${f(P.ifpChina.legalUsImports)} legal US imports, ${f(P.ifpChina.smuggled)} diverted and ${f(P.ifpChina.remoteAccess)} rented from overseas data centers. For scale, Epoch’s allocation puts about ${(us.h100e/cn.h100e).toFixed(1)} times as much compute in the US as in China, while IFP, modeling compute for training frontier models, puts the US advantage at about 16 times by end of 2026. Different questions, different multiples.`;
- const cases=[['Supermicro-linked (alleged $2.5B scheme)',141000,'about 80,000 chips','#f08a5d'],['Megaspeed, Singapore-based (alleged)',111000,'about 50,000 chips','#f5a77f'],['All other publicly alleged cases',30000,'about 27,000 chips','#f9c7ae']],X=1.7e6,px=v=>v/X*100;
+ const cases=[['Supermicro-linked (alleged $2.5B scheme)',141000,'about 80,000 chips','#ea580c'],['Megaspeed, Singapore-based (alleged)',111000,'about 50,000 chips','#f5a77f'],['All other publicly alleged cases',30000,'about 27,000 chips','#f9c7ae']],X=1.7e6,px=v=>v/X*100;
  let acc=0;const seg=cases.map(([n,v,ch,c])=>{const s=`<i style="position:absolute;left:${px(acc)}%;width:${px(v)}%;height:100%;background:${c}"${ta(T(n,[['H100-equivalents','about '+f(v)],['Chips',ch]],'Alleged, per Epoch’s table of public cases to end of 2025. An allegation is not a finding of guilt.'))}></i>`;acc+=v;return s}).join('');
- $('divviz').innerHTML=`<div class="rows"><div class="row"><div class="nm">Publicly alleged cases</div><div class="trk" style="height:40px"><div style="position:absolute;inset:6px 0;background:rgba(255,255,255,.05);border-radius:8px"></div><div style="position:absolute;left:0;right:0;top:6px;height:28px;border-radius:8px;overflow:hidden">${seg}</div><span style="position:absolute;left:calc(${px(acc)}% + 10px);top:9px;font:700 13px ui-monospace,monospace">about ${f(acc)}</span></div></div>
- <div class="row"${ta(T('Epoch’s estimate',[['Median',f(P.smuggling.medianH100e),C.side],['90% range',f(P.smuggling.lowH100e)+' to '+f(P.smuggling.highH100e)]],'Diverted to China through '+P.smuggling.throughYear+'. Epoch says the true total is almost certainly higher than what is publicly alleged, and that some alleged chips may never have reached China.'))}><div class="nm">Epoch’s estimate</div><div class="trk" style="height:40px"><div style="position:absolute;inset:6px 0;background:rgba(255,255,255,.05);border-radius:8px"></div><span class="rng" style="left:${px(P.smuggling.lowH100e)}%;width:${px(P.smuggling.highH100e)-px(P.smuggling.lowH100e)}%;top:14px;height:12px;--rc:${C.side};opacity:.5"></span><span class="d" style="left:${px(P.smuggling.medianH100e)}%;top:12px;background:${C.side};box-shadow:0 0 0 3px ${C.side}40"></span><span style="position:absolute;left:calc(${px(P.smuggling.medianH100e)}% + 16px);top:-3px;font:700 13px ui-monospace,monospace">${f(P.smuggling.medianH100e)}</span></div></div></div>
+ $('divviz').innerHTML=`<div class="rows"><div class="row"><div class="nm">Publicly alleged cases</div><div class="trk" style="height:40px"><div style="position:absolute;inset:6px 0;background:rgba(17,17,17,.05);border-radius:8px"></div><div style="position:absolute;left:0;right:0;top:6px;height:28px;border-radius:8px;overflow:hidden">${seg}</div><span style="position:absolute;left:calc(${px(acc)}% + 10px);top:9px;font:700 13px ui-monospace,monospace">about ${f(acc)}</span></div></div>
+ <div class="row"${ta(T('Epoch’s estimate',[['Median',f(P.smuggling.medianH100e),C.side],['90% range',f(P.smuggling.lowH100e)+' to '+f(P.smuggling.highH100e)]],'Diverted to China through '+P.smuggling.throughYear+'. Epoch says the true total is almost certainly higher than what is publicly alleged, and that some alleged chips may never have reached China.'))}><div class="nm">Epoch’s estimate</div><div class="trk" style="height:40px"><div style="position:absolute;inset:6px 0;background:rgba(17,17,17,.05);border-radius:8px"></div><span class="rng" style="left:${px(P.smuggling.lowH100e)}%;width:${px(P.smuggling.highH100e)-px(P.smuggling.lowH100e)}%;top:14px;height:12px;--rc:${C.side};opacity:.5"></span><span class="d" style="left:${px(P.smuggling.medianH100e)}%;top:12px;background:${C.side};box-shadow:0 0 0 3px ${C.side}40"></span><span style="position:absolute;left:calc(${px(P.smuggling.medianH100e)}% + 16px);top:-3px;font:700 13px ui-monospace,monospace">${f(P.smuggling.medianH100e)}</span></div></div></div>
  <div class="axrow"><div></div><div class="ax">${[0,5e5,1e6,1.5e6].map(v=>`<span style="left:${px(v)}%">${v?f(v):'0'}</span>`).join('')}</div></div><p class="fine" style="margin:6px 0 0">Linear scale, H100-equivalents. Cases are alleged and none is a finding of guilt.</p>`;
- $('smugnote').innerHTML=`Epoch AI built its estimate from public indictments and investigative reporting, adjusted for allegations that may prove false and for cases nobody caught: <b style="color:#fff">${f(P.smuggling.medianH100e)} H100-equivalents diverted to China through ${P.smuggling.throughYear}</b>, with a 90% range of ${f(P.smuggling.lowH100e)} to ${f(P.smuggling.highH100e)}. The cases it counts add up to about 157,000 chips. A separate Financial Times report of more than $1 billion of chips sold in China between April and July 2025 corresponds to about 24,000 chips in Epoch’s conversion; it is resale evidence and not part of the table. Court filing in the Megaspeed-linked case: <a href="https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china" target="_blank" rel="noopener">US Department of Justice</a>. Singapore’s prime minister has stated that the chips did not enter Singapore: <a href="https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-q-a-segment-of-the-11th-singapore-australia-annual-leaders-meeting-joint-press-conference-with-australia-pm-anthony-albanese/" target="_blank" rel="noopener">Singapore Prime Minister’s Office, 24 November</a>.`;
+ $('smugnote').innerHTML=`Epoch AI built its estimate from public indictments and investigative reporting, adjusted for allegations that may prove false and for cases nobody caught: <b style="color:#111111">${f(P.smuggling.medianH100e)} H100-equivalents diverted to China through ${P.smuggling.throughYear}</b>, with a 90% range of ${f(P.smuggling.lowH100e)} to ${f(P.smuggling.highH100e)}. The cases it counts add up to about 157,000 chips. A separate Financial Times report of more than $1 billion of chips sold in China between April and July 2025 corresponds to about 24,000 chips in Epoch’s conversion; it is resale evidence and not part of the table. Court filing in the Megaspeed-linked case: <a href="https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china" target="_blank" rel="noopener">US Department of Justice</a>. Singapore’s prime minister has stated that the chips did not enter Singapore: <a href="https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-q-a-segment-of-the-11th-singapore-australia-annual-leaders-meeting-joint-press-conference-with-australia-pm-anthony-albanese/" target="_blank" rel="noopener">Singapore Prime Minister’s Office, 24 November</a>.`;
  const my=arr['Malaysia'],ua=arr['United Arab Emirates'];
  $('disagree').innerHTML=[
-  ['Malaysia and the UAE show more tracked than placed',`Tracked capacity exceeds chips placed (Malaysia ${f(trk['Malaysia'].h100e)} against ${f(my.h100e)}; UAE ${f(trk['United Arab Emirates'].h100e)} against ${f(ua.h100e)}). The data-center list includes planned and partly built sites.`],
+  ['Malaysia and the UAE show more tracked than placed',`Tracked capacity exceeds chips placed (Malaysia ${f(trk['Malaysia'].h100e)} against ${f(my.h100e)}; UAE ${f(trk['United Arab Emirates'].h100e)} against ${f(ua.h100e)}). The data-center list also holds sites still under construction, which add nothing until they run.`],
   ['The UK, Australia and India show more placed than tracked',`Placed totals are several times the tracked list. The difference may reflect sites the list does not include.`],
   ['Two Epoch AI products give different pictures of China',`The April smuggling report implied about 1.2M H100-equivalents acquired legally or by domestic production by end of 2025. Epoch’s later chip-imports dataset allocates about 2.0M to China by then, including domestic production. The two products use different methods and dates, so the Observatory uses the newer dataset for allocation and treats the report’s ratios as dated.`],
   ['Epoch and IFP count China differently',`Epoch’s allocation covers all AI chips, including non-US designs, domestic production and Nvidia’s China-market chips. IFP counts only US chips legally sold, about ${f(P.ifpChina.legalUsImports)}. The scope differs, so the numbers differ.`],
-  ['The tracked total isn’t a measured share of sales',`Epoch estimates its data-center list covers about ${pct(P.epochCoverage.share)} of world AI compute (90% range ${pct(P.epochCoverage.low)} to ${pct(P.epochCoverage.high)}). The tracked total includes planned capacity and ends at a different date from the sales data, so it can’t be divided into sales to get a coverage rate.`],
+  ['The tracked total isn’t a measured share of sales',`Epoch estimates its data-center list covers about ${pct(P.epochCoverage.share)} of world AI compute (90% range ${pct(P.epochCoverage.low)} to ${pct(P.epochCoverage.high)}). The tracked total counts capacity running as of December 2026 and ends at a different date from the sales data, so it can’t be divided into sales to get a coverage rate.`],
   ['The cross-checks share some inputs',`IFP’s diversion input comes from Epoch AI and its leasing data from SemiAnalysis, so the cross-check is independent in method, not in every input. The Observatory has not identified a country-level count that is fully independent of Epoch AI.`]].map(([h,t])=>`<details><summary>${h}</summary><div class="in">${t}</div></details>`).join('');
- $('blind').innerHTML=[['How much is used','How much of the installed compute is actually running work.'],['What was retired','Sales figures are cumulative. Old chips don’t leave the total.'],['How well it’s used','More chips isn’t more capability. Efficiency, software and data matter as much.'],['Who rents abroad','Providers rarely name customers.']].map(([h,t])=>`<div class="fact rv" style="--c:#fff"><div style="font-size:18px;font-weight:800;color:#fff">${h}</div><span>${t}</span></div>`).join('');
+ $('blind').innerHTML=[['How much is used','How much of the installed compute is actually running work.'],['What was retired','Sales figures are cumulative. Old chips don’t leave the total.'],['How well it’s used','More chips isn’t more capability. Efficiency, software and data matter as much.'],['Who rents abroad','Providers rarely name customers.']].map(([h,t])=>`<div class="fact rv" style="--c:#111111"><div style="font-size:18px;font-weight:800;color:#111111">${h}</div><span>${t}</span></div>`).join('');
  $('verif').innerHTML=D.verification.map(v=>`<li><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a><br><span class="cite">${esc(v.institution)} · ${v.year}</span><br>${esc(v.note)}</li>`).join('');
  $('sources-list').innerHTML=[['Epoch AI, AI chip sales','https://epoch.ai/data/ai-chip-sales','Chips sold, by designer and type (CC BY)'],['Epoch AI, AI chip imports','https://epoch.ai/data/ai-chip-imports','Modeled geographic allocation from customs and domestic production (CC BY)'],['Epoch AI, AI data centers','https://epoch.ai/data/ai-data-centers','Tracked sites and the coverage estimate (CC BY)'],[P.smuggling.source,P.smuggling.url,'Published '+P.smuggling.date],[P.ifpChina.source,P.ifpChina.url,'Published '+P.ifpChina.date],['80,000 Hours podcast, “How chip audits could verify an AI slowdown”','https://80000hours.org/podcast/episodes/verify-ai-slowdown-vcad/','Published 17 December 2026']].map(([t,u,n])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>. ${n}.</li>`).join('');
  $('refreshnote').innerHTML='Charts and tables are generated from <code>chip-data.json</code>, read from Epoch AI’s public data files on '+D.fetchedAt.slice(0,10)+'. Epoch’s servers do not allow other websites to read the files directly, so the data are refreshed by script. Rows marked as published estimates are transcribed from the cited report on its publication date.';

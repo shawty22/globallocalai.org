@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI compute: a reader’s guide — Global Local AI Foundation</title>
+<meta name="description" content="Who owns the world’s AI chips, where they sit, and how many there really are. A reader’s guide to three interactive studies built from Epoch AI’s open data.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Global Local AI Foundation"><meta property="og:title" content="AI compute: a reader’s guide"><meta property="og:description" content="Who owns the world’s AI chips, where they sit, and how many there really are. Three interactive studies from open data."><meta property="og:url" content="https://globallocalai.org/observatory/compute.html"><meta property="og:image" content="https://globallocalai.org/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://globallocalai.org/observatory/compute.html">
+<style>
+:root{--bg:#faf8f4;--panel:#fff;--line:#e3dfd3;--ink:#111;--mute:#4a4f57;--dim:#666b73;--g:#15803d}
+*{box-sizing:border-box}html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--g)}a:hover{color:#0f5a2c}
+.draftbar{background:#fdf3d0;color:#5b4508;border-bottom:1px solid #ecd98a;font:500 13px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center}
+.top{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top div{max-width:1100px;margin:0 auto;padding:11px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px}
+.brand{font-weight:650;color:var(--ink);text-decoration:none;margin-right:auto}.brand span{color:var(--dim);font-weight:500}
+.top a.s{color:var(--mute);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}.top a.s:hover{color:#000;border-color:var(--g)}
+main{max-width:860px;margin:0 auto;padding:56px 24px 40px}
+.eyebrow{font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--g)}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:.4em 0 .4em}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.25;font-weight:650;letter-spacing:-.01em;margin:2em 0 .5em}
+.stand{font-size:clamp(18px,2vw,21px);color:#363b44;margin:0 0 8px}
+.byline{font-size:14px;color:var(--dim);margin:14px 0 0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--panel);border-radius:10px;margin:32px 0 8px;overflow:hidden}
+.facts div{padding:16px 18px;border-right:1px solid var(--line);border-top:2px solid var(--c)}.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:30px;line-height:1.1;font-weight:650;letter-spacing:-.02em;color:var(--c)}.facts span{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:var(--mute)}
+.fine{font-size:13px;color:var(--dim);line-height:1.55}
+.study{display:block;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:20px 22px;margin:16px 0;text-decoration:none;color:inherit}
+.study:hover{border-color:var(--c);box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.study .q{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.study h3{margin:.3em 0 .3em;font-size:21px;line-height:1.3;font-weight:650;color:var(--ink)}
+.study p{margin:0 0 8px;color:var(--mute);font-size:16px}.study .go{font-weight:600;color:var(--c);font-size:15px}
+ul.src{padding-left:20px;color:var(--mute);font-size:15.5px}ul.src li{margin:.3em 0}
+.glaf-foot{max-width:860px;margin:0 auto;padding:28px 24px 56px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--mute)}.glaf-foot b{color:#111}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style></head><body>
+<div class="draftbar" role="note">Draft for review. Figures are drawn from Epoch AI and IFP open data and may change as sources are checked.</div>
+<nav class="top" aria-label="Site"><div><a class="brand" href="/">Global Local AI Foundation <span>· AI compute</span></a><a class="s" href="/observatory/chips.html">Ledgers</a><a class="s" href="/observatory/chip-owners.html">Owners</a><a class="s" href="/observatory/chip-sites.html">Data centers</a><a class="s" href="/observatory/">Observatory map</a></div></nav>
+<main>
+<div class="eyebrow">Reader’s guide · AI compute</div>
+<h1>Who holds the world’s AI computing power, and how do we know?</h1>
+<p class="stand">Modern AI runs on specialised chips. Nobody keeps one official count of them. Chipmakers, customs agencies, data-center trackers and policy analysts each publish a partial ledger, and the ledgers do not agree. This guide introduces three interactive studies that put those ledgers side by side, using open data from Epoch AI and the Institute for Progress.</p>
+<p>New to the subject? Start with <a href="/observatory/guide.html">The AI chip world in eight lessons</a>.</p>
+<p class="byline">Global Local AI Foundation · Data as read on 18 December 2026 · Every figure is an estimate and is credited to its source.</p>
+
+<div class="facts" role="list">
+ <div style="--c:#2563eb" role="listitem"><b>36.9M</b><span>chips sold worldwide, in H100-equivalents, to September 2026</span></div>
+ <div style="--c:#7c3aed" role="listitem"><b>20.2M</b><span>held by the major owners and customer groups at end of 2025</span></div>
+ <div style="--c:#0d9488" role="listitem"><b>17.5M</b><span>running today at the 101 data centers Epoch lists</span></div>
+ <div style="--c:#d97706" role="listitem"><b>3.1×</b><span>growth in owned compute from the end of 2024 to the end of 2025</span></div>
+</div>
+<p class="fine">An H100-equivalent compares any chip by its peak speed against one Nvidia H100. These are not head counts and not measured real-world performance. The four figures answer different questions and should not be added together.</p>
+
+<h2>Three studies</h2>
+<a class="study" style="--c:#2563eb" href="/observatory/chips.html"><div class="q">Study 1 · The ledgers</div><h3>How many AI chips are there? It depends who is counting.</h3><p>Follows one chip from factory to rack and shows four different records of it: sales, country placement, data-center tracking and what a country can actually use. Includes China as a stress test, where five published numbers answer five different questions.</p><span class="go">Open the study →</span></a>
+<a class="study" style="--c:#7c3aed" href="/observatory/chip-owners.html"><div class="q">Study 2 · Ownership</div><h3>Who owns the world’s AI chips?</h3><p>Five views of Epoch AI’s ownership estimates from 2022 to 2025: a river chart over time, a race between owners, a flow from chip designer to chip model to owner, a treemap, and a short guided story.</p><span class="go">Open the study →</span></a>
+<a class="study" style="--c:#0d9488" href="/observatory/chip-sites.html"><div class="q">Study 3 · Data centers</div><h3>Where the compute actually sits</h3><p>Replays the build-out of 101 listed data centers from 2019 to Epoch’s projection for 2030, compares compute delivered per megawatt, and shows how little water data exists.</p><span class="go">Open the study →</span></a>
+
+<h2>How to read these studies</h2>
+<ul class="src">
+<li><b>Estimates, not meter readings.</b> Epoch AI builds its figures from public disclosures, permits, satellite images and company statements, and says so.</li>
+<li><b>Ownership is not use.</b> A company can own chips in one country and rent them to customers in another.</li>
+<li><b>Coverage is partial.</b> Epoch estimates its data-center list covers roughly 45% of deployed AI compute worldwide (90% interval 29–79%).</li>
+<li><b>One main source.</b> Most figures here come from Epoch AI. Independent corroboration has not yet been added, and each page lists its limits.</li>
+</ul>
+
+<h2>Sources and licence</h2>
+<p class="fine">Epoch AI, “Data on AI chip owners” (updated 12 May 2026); “AI data centers” (data as of 19 December 2026); chip sales and chip imports datasets, published by Epoch AI under CC BY. Institute for Progress for the China access model. Country outlines from Natural Earth (public domain). Charts are drawn by the Foundation; any errors in them are ours.</p>
+</main>
+<footer class="glaf-foot"><b>Global Local AI Foundation (GLAF)</b> · 501(c)(3) nonprofit organization · <a href="/">Home</a> · <a href="/observatory/">Infrastructure Observatory</a><br>Independent, non-partisan research. Figures are estimates drawn from open sources and are credited on each page.</footer>
+</body></html>
