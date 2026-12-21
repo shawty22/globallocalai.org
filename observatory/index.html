@@ -734,7 +734,7 @@ function renderKpis() {
   facilities.forEach(f => { const o = (f.operator || "").split(/,| - | \(/)[0].trim().slice(0, 16); if (o && !/^unknown/i.test(o)) opCounts[o] = (opCounts[o] || 0) + 1; });
   const topOps = Object.entries(opCounts).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([label, value]) => ({ label, value }));
   document.getElementById("computeKpis").innerHTML = [
-    metric("Inventoried facilities", facilities.length || "Not inventoried", "Epoch AI campuses and, if switched on, OpenStreetMap sites", facilities.length ? "FACT" : "GAP", region._synthetic ? "Partial inventory · not a census" : `${Math.round((region.confidence_score||0)*100)}% confidence`),
+    metric("Inventoried facilities", facilities.length || "Not inventoried", "AI data center campuses and, if switched on, other data centers", facilities.length ? "FACT" : "GAP", region._synthetic ? "Partial inventory · not a census" : `${Math.round((region.confidence_score||0)*100)}% confidence`),
     metric("Operators", operators.length || "—", operators.slice(0,4).join(", ") || "Inventory pending", operators.length ? "FACT" : "GAP"),
     metric("Facility types", new Set(facilities.map(f => f.type)).size || "—", "cloud · colocation · hyperscale · GPU cluster", facilities.length ? "FACT" : "GAP"),
     metric("Cooling disclosed", `${facilities.filter(f => f.cooling_type !== "not disclosed").length} of ${facilities.length}`, "Undisclosed cooling = data gap", facilities.length ? "GAP" : "GAP")
@@ -1256,7 +1256,7 @@ function initMap() {
       return `
         <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
           <b style="font-size:12px">${esc(p.name)}</b>
-          ${(p.epoch === true || p.epoch === "true") ? `<span style="font-family:var(--mono);font-size:8px;font-weight:700;color:#ff6b6b;border:1px solid #ffd700;border-radius:8px;padding:0 5px">EPOCH AI</span>` : ""}${isSuper ? `<span style="font-family:var(--mono);font-size:8px;font-weight:700;color:#9fd3ff;border:1px solid rgba(159,211,255,.5);border-radius:8px;padding:0 5px">100 MW+</span>` : ""}
+          ${(p.epoch === true || p.epoch === "true") ? `<span style="font-family:var(--mono);font-size:8px;font-weight:700;color:#ff6b6b;border:1px solid #ffd700;border-radius:8px;padding:0 5px">AI DATA CENTER</span>` : ""}${isSuper ? `<span style="font-family:var(--mono);font-size:8px;font-weight:700;color:#9fd3ff;border:1px solid rgba(159,211,255,.5);border-radius:8px;padding:0 5px">100 MW+</span>` : ""}
         </div>
         <div style="color:#9aa4b0;font-size:10px;margin-bottom:4px">${esc(p.operator || "Unknown operator")} <span style="color:#5e6b77">·</span> ${esc(p.status)}</div>
         <div style="font-size:10.5px;margin-bottom:2px">${mwHtml}</div>
@@ -2052,14 +2052,14 @@ function renderControls() {
 function renderMapStatusBar() {
   const sb = document.getElementById("scopeBar");
   if (sb) { const base = visibleMapFacilities(true); const ne = base.filter(f => f.epoch_current === true).length, no = base.length - ne;
-    sb.innerHTML = `<button type="button" class="${showEpoch ? "on" : ""}" data-scope="epoch" aria-pressed="${showEpoch}"${hAttr("epoch")}><span class="sw e"></span>Epoch AI data centers <b>${ne.toLocaleString()}</b></button>`
+    sb.innerHTML = `<button type="button" class="${showEpoch ? "on" : ""}" data-scope="epoch" aria-pressed="${showEpoch}"${hAttr("epoch")}><span class="sw e"></span>AI data centers <b>${ne.toLocaleString()}</b></button>`
       + `<button type="button" class="${showOthers ? "on" : ""}" data-scope="others" aria-pressed="${showOthers}"${hAttr("others")}><span class="sw o"></span>Other data centers <b>${no.toLocaleString()}</b></button>`;
     sb.querySelectorAll("[data-scope]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.scope; if (k === "epoch") showEpoch = !showEpoch; else showOthers = !showOthers; if (!showEpoch && !showOthers) { if (k === "epoch") showOthers = true; else showEpoch = true; } renderControls(); renderTopFacilities(); onMapReady(() => { updateMapData(); applyFacilityFilter(); }); }));
   }
   const el = document.getElementById("mapStatusBar"); if (!el) return;
   const where = countryScope ? countryScope.name : geoScope ? GEO_TREE[geoScope].name : (currentRegion()?.name || "—");
   const tierNames = { ai:"AI", colo:"colo", regular:"regular" };
-  const typeLabel = (enabledTiers.size === 3 ? "facilities" : [...enabledTiers].map(t => tierNames[t]).join("+") + " facilities") + (superOnly ? " · 100 MW+" : "") + (showOthers && showEpoch ? "" : showEpoch ? " · Epoch AI only" : " · excluding Epoch AI");
+  const typeLabel = (enabledTiers.size === 3 ? "facilities" : [...enabledTiers].map(t => tierNames[t]).join("+") + " facilities") + (superOnly ? " · 100 MW+" : "") + (showOthers && showEpoch ? "" : showEpoch ? " · AI data centers only" : " · excluding AI data centers");
   const statusLabel = { all:"", active:"active ", announced:"announced " }[activeStatus];
   const layersOn = [...activeLayers].map(id => LAYER_LABEL[id]);
   el.innerHTML = `<div class="sb"><b>Where</b><span>${esc(where)}</span></div>
@@ -2271,7 +2271,7 @@ function renderMetroCards() {
       return `<button type="button" class="mc ${r.region_id === sel ? "sel" : ""}" data-metro="${esc(r.region_id)}" aria-label="${esc(r.name)}: open breakdown">`
         + `<div class="n">${esc(r.name)}</div>`
         + row("Grid", r.grid_stress_level) + row("Water", r.water_stress_level) + row("Permits", r.permitting_pressure)
-        + `<div class="k"><span class="e">${c.e}</span> Epoch AI · ${c.o.toLocaleString()} other record${c.o === 1 ? "" : "s"}</div></button>`; }).join("") + `</div>`;
+        + `<div class="k"><span class="e">${c.e}</span> AI data centers · ${c.o.toLocaleString()} other site${c.o === 1 ? "" : "s"}</div></button>`; }).join("") + `</div>`;
   host.querySelectorAll("[data-metro]").forEach(b => b.addEventListener("click", () => { selectMetro(b.dataset.metro); document.getElementById("mapCanvas")?.scrollIntoView({ behavior: "smooth", block: "center" }); }));
 }
 function renderConstraintBand() {
@@ -2494,5 +2494,5 @@ es.onmessage = event => {
   } catch {}
 };
 </script>
-<footer class="glaf-foot"><p class="org-status">Global Local AI Foundation · 501(c)(3) nonprofit organization</p><a href="https://globallocalai.org/">GLAF website</a> · <a href="/observatory/methodology.html">Sources & methodology</a> · <a href="/observatory/glossary.html">Definitions</a> · <a href="/observatory/source.tar.gz">Dashboard source · AGPL</a><p>Facility review dates are shown in the inspector. Power and water demand figures are estimates; regional scores are experimental. USGS readings update on load or refresh. EIA and news context are refreshed at publication.</p></footer></body>
+<footer class="glaf-foot"><p class="org-status">Global Local AI Foundation · 501(c)(3) nonprofit organization</p><a href="https://globallocalai.org/">GLAF website</a> · <a href="/observatory/methodology.html">Sources & methodology</a> · <a href="/observatory/glossary.html">Definitions</a> · <a href="/observatory/source.tar.gz">Dashboard source · AGPL</a><p>Facility review dates are shown in the inspector. AI data centers: sites running AI hardware, operating since 2024 or being built; not a complete list. Data: Epoch AI (CC BY 4.0). Other data centers: © OpenStreetMap contributors (ODbL). Power and water demand figures are estimates; regional scores are experimental. USGS readings update on load or refresh. EIA and news context are refreshed at publication.</p></footer></body>
 </html>

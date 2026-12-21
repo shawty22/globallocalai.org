@@ -1,9 +1,9 @@
 globalThis.OBSERVATORY_GLOSSARY = [
   {
     "key": "epoch",
-    "group": "Epoch AI layer",
-    "term": "Epoch AI data center (solid red dot, yellow ring)",
-    "hover": "A site in Epoch AI's public 'AI data centers' dataset (membership checked against the source snapshot bundled with this build). Epoch groups nearby buildings (rule of thumb under 10 km) with a shared owner or operator running AI-specialised hardware, and selects sites mainly by computing capacity. It publishes no numeric cutoff, and its list is not a census.",
+    "group": "AI data centers layer",
+    "term": "AI data center (solid red dot, yellow ring)",
+    "hover": "A site running chips built for AI, operating since 2024 or under construction. Nearby buildings with one owner count as one site. Chosen mainly by computing capacity, with no published size cutoff. Not a complete list.",
     "basis": "Membership is matched against the bundled Epoch site catalogue, not inferred from an ID prefix alone. Former listings remain available under All other records and are excluded from current capacity totals and rankings. Epoch data is CC BY 4.0, credit 'Epoch AI'.",
     "src": [
       [
@@ -18,9 +18,9 @@ globalThis.OBSERVATORY_GLOSSARY = [
   },
   {
     "key": "others",
-    "group": "Epoch AI layer",
+    "group": "AI data centers layer",
     "term": "Other data centers (button)",
-    "hover": "Crowdsourced OpenStreetMap locations: where data centers are, not how big they are. Sites Epoch AI already shows are hidden.",
+    "hover": "OpenStreetMap locations: where data centers are, not how big they are. Sites already shown as AI data centers are hidden.",
     "basis": "Not a census of data centers: OpenStreetMap coverage depends on volunteers. The Definitions page lists how the records add up.",
     "src": [
       [
@@ -31,7 +31,7 @@ globalThis.OBSERVATORY_GLOSSARY = [
   },
   {
     "key": "epoch_legacy",
-    "group": "Epoch AI layer",
+    "group": "AI data centers layer",
     "term": "Formerly in Epoch's dataset",
     "hover": "This record was imported from an earlier version of Epoch AI's dataset (8 June 2026) and is not in Epoch's current 101-site file (checked 18 Dec 2026). It is kept on the map but is not shown as an Epoch AI data center.",
     "basis": "Applies to QTS Richmond (VA) and Fluidstack Lake Mariner (NY). Reason for removal from Epoch's file not known to GLAF.",
@@ -44,7 +44,7 @@ globalThis.OBSERVATORY_GLOSSARY = [
   },
   {
     "key": "h100e",
-    "group": "Epoch AI layer",
+    "group": "AI data centers layer",
     "term": "H100 equivalents (H100e)",
     "hover": "Epoch's unit for comparing chips: how many Nvidia H100 GPUs would match a site's theoretical peak 8-bit performance (1 H100e = 1.979 x 10^15 operations per second). A paper capacity figure, not measured use.",
     "basis": "Epoch: H100e = performance / (3.958e15 / 2), based on the FP8 Tensor Core specification with the factor 2 for sparsity.",
@@ -61,7 +61,7 @@ globalThis.OBSERVATORY_GLOSSARY = [
   },
   {
     "key": "itpower",
-    "group": "Epoch AI layer",
+    "group": "AI data centers layer",
     "term": "IT power versus facility power",
     "hover": "Epoch's power figure is IT power: power for GPU servers, network and storage, excluding cooling and overhead. Epoch estimates total facility power as IT power x peak PUE (default 1.2 for large cloud operators, 1.4 otherwise).",
     "basis": "Epoch records and methodology pages. Note: GLAF shows a single MW figure per record; where it comes from an Epoch row it is IT power.",
@@ -78,7 +78,7 @@ globalThis.OBSERVATORY_GLOSSARY = [
   },
   {
     "key": "epoch_acc",
-    "group": "Epoch AI layer",
+    "group": "AI data centers layer",
     "term": "Epoch's stated accuracy",
     "hover": "Epoch states that 80% of the time an IT power estimate is within a factor of 1.4 of the true value (compute 1.5, cost 1.6).",
     "basis": "Epoch FAQ, 'How confident are you in the data?'.",
